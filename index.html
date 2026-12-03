@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>WKU ግቢ ጉባኤ — የአባላት ፖርታል</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -55,7 +56,7 @@
       </div>
       <h1 class="text-2xl font-extrabold mt-4 tracking-tight leading-snug">የአባላት ዶርም እና ምዝገባ ፖርታል</h1>
       <p class="text-brand-100/90 text-xs sm:text-sm mt-1.5 leading-relaxed">
-        ብሎክ እና ዶርምዎን በሰከንዶች ያስተካክሉ፣ አዲስ ከሆኑ ይመዝገቡ፣ እንዲሁም ከቴሌግራም ቦቱ ጋር ይገናኙ።
+        ብሎክ እና ዶርምዎን በሰከንዶች ያስተካክሉ፣ አዲስ ከሆኑ በክፍልዎ ይመዝገቡ፣ እንዲሁም ከቴሌግራም ቦቱ ጋር ይገናኙ።
       </p>
     </div>
   </header>
@@ -132,11 +133,11 @@
         <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-3">🔎</div>
         <h3 class="font-bold text-slate-900 text-sm">ስምዎ በዝርዝሩ ውስጥ አልተገኘም</h3>
         <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">
-          በእንግሊዝኛ ወይም በአማርኛ ቀይረው ይሞክሩ፤ ገና ካልተመዘገቡ ግን የሲኒየር ወይም የፍሬሽ የምዝገባ ፎርሙን ይሙሉ።
+          በእንግሊዝኛ ወይም በአማርኛ ቀይረው ይሞክሩ፤ ገና ካልተመዘገቡ ግን የሲኒየር፣ የፍሬሽ ወይም የሬሜዲያል ምዝገባ ፎርሙን ይሙሉ።
         </p>
         <button onclick="switchTab('register')"
           class="w-full bg-brand-700 hover:bg-brand-800 text-white py-3 px-4 rounded-xl text-sm font-bold shadow-sm transition">
-          ወደ አዲስ ምዝገባ ፎርም ሂድ →
+          ወደ አዲስ ምዝገባ ፎርሞች ሂድ →
         </button>
       </div>
 
@@ -147,53 +148,79 @@
           <p class="font-bold text-brand-900">ፈጣን መመሪያ</p>
           <p>1. ስምዎን ወይም ስልክዎን ፈልገው <strong>«አስተካክል»</strong> ይበሉ።</p>
           <p>2. አዲሱን ብሎክ/ዶርም እና የስልክዎን የመጨረሻ 4 ቁጥር ያስገቡ (አስተባባሪዎች PIN ይጠቀሙ)።</p>
-          <p>3. ቦቱን ካልጀመሩ መጨረሻ ላይ የሚመጣውን <strong>Start</strong> ቁልፍ ይንኩ።</p>
+          <p>3. ቦቱን ካልጀመሩ መጨረሻ ላይ <strong>@WKUGG_19_Bot</strong> ከፍተው ይቀላቀሉ።</p>
         </div>
       </div>
     </section>
 
     <!-- ==================== TAB 2: OFFICIAL REGISTRATION FORMS ==================== -->
     <section id="registerSection" class="hidden space-y-4 fade-in">
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 space-y-4">
-        <div>
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 space-y-3.5">
+        <div class="pb-1">
           <span class="text-[11px] font-bold text-gold-600 bg-gold-100 px-2.5 py-1 rounded-full">ኦፊሴላዊ ምዝገባ</span>
-          <h2 class="text-lg font-extrabold text-slate-900 mt-2">አዲስ አባል ምዝገባ ፎርሞች</h2>
+          <h2 class="text-lg font-extrabold text-slate-900 mt-2">የትምህርት ዘመንዎን መርጠው ይመዝገቡ</h2>
           <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-            ገና ያልተመዘገቡ ተማሪዎች እንደ ትምህርት ዘመንዎ ትክክለኛውን ፎርም መርጠው ሲመዘገቡ በራሱ ንስሐ አባት እና ቤተሰብ (Family ID) ይመደብልዎታል።
+            ገና ያልተመዘገቡ ተማሪዎች ትክክለኛውን ክፍል መርጠው ሲመዘገቡ በራሱ ንስሐ አባት እና ቤተሰብ (Family ID) ይመደብልዎታል።
           </p>
         </div>
 
-        <!-- Form Card 1: Senior -->
-        <a id="regFormLink1" href="#" target="_blank" rel="noopener noreferrer"
+        <!-- 1. Senior Students -->
+        <a href="https://forms.gle/AybZkYw9DvdFw9rk7" target="_blank" rel="noopener noreferrer"
           class="group block p-4 rounded-2xl border-2 border-brand-100 hover:border-brand-600 bg-brand-50/40 hover:bg-brand-50 transition-all">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-brand-700 text-white flex items-center justify-center shrink-0 text-xl shadow-sm">
+              <div class="w-12 h-12 rounded-xl bg-brand-700 text-white flex items-center justify-center shrink-0 text-xl shadow-sm">
                 🎓
               </div>
               <div>
-                <h3 id="regFormTitle1" class="font-bold text-slate-900 text-sm group-hover:text-brand-700"></h3>
-                <p id="regFormDesc1" class="text-xs text-slate-500 mt-0.5"></p>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wide text-brand-700 bg-brand-100 px-2 py-0.5 rounded-md mb-1">
+                  2ኛ ዓመት – ተመራቂ (GC)
+                </span>
+                <h3 class="font-extrabold text-slate-900 text-sm group-hover:text-brand-700">የነባር (ሲኒየር) ተማሪዎች ምዝገባ</h3>
+                <p class="text-xs text-slate-500 mt-0.5">ከ2ኛ ዓመት እስከ ተመራቂ (GC) ለሆኑ ነባር ተማሪዎች</p>
               </div>
             </div>
-            <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-brand-700 group-hover:translate-x-0.5 transition">→</span>
+            <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-brand-700 shrink-0 group-hover:translate-x-0.5 transition">→</span>
           </div>
         </a>
 
-        <!-- Form Card 2: Freshman -->
-        <a id="regFormLink2" href="#" target="_blank" rel="noopener noreferrer"
-          class="group block p-4 rounded-2xl border-2 border-slate-200/90 hover:border-gold-500 bg-slate-50/60 hover:bg-gold-100/30 transition-all">
+        <!-- 2. Freshman Students -->
+        <a href="https://forms.gle/bzV9c1HkjzuWmM3q7" target="_blank" rel="noopener noreferrer"
+          class="group block p-4 rounded-2xl border-2 border-amber-200/80 hover:border-gold-500 bg-amber-50/35 hover:bg-gold-100/40 transition-all">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-gold-500 text-white flex items-center justify-center shrink-0 text-xl shadow-sm">
+              <div class="w-12 h-12 rounded-xl bg-gold-500 text-white flex items-center justify-center shrink-0 text-xl shadow-sm">
                 🌱
               </div>
               <div>
-                <h3 id="regFormTitle2" class="font-bold text-slate-900 text-sm group-hover:text-gold-600"></h3>
-                <p id="regFormDesc2" class="text-xs text-slate-500 mt-0.5"></p>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wide text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md mb-1">
+                  1ኛ ዓመት (Freshman)
+                </span>
+                <h3 class="font-extrabold text-slate-900 text-sm group-hover:text-gold-600">የ1ኛ ዓመት (ፍሬሽ) ተማሪዎች ምዝገባ</h3>
+                <p class="text-xs text-slate-500 mt-0.5">አዲስ ገቢ የ1ኛ ዓመት (Freshman) ተማሪዎች መመዝገቢያ</p>
               </div>
             </div>
-            <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-gold-600 group-hover:translate-x-0.5 transition">→</span>
+            <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-gold-600 shrink-0 group-hover:translate-x-0.5 transition">→</span>
+          </div>
+        </a>
+
+        <!-- 3. Remedial Students -->
+        <a href="https://wolkiteuniversitygbigbuae-maker.github.io/wkugg-portal/remedial.hub.html" target="_blank" rel="noopener noreferrer"
+          class="group block p-4 rounded-2xl border-2 border-indigo-200/80 hover:border-indigo-600 bg-indigo-50/40 hover:bg-indigo-50 transition-all">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 text-xl shadow-sm">
+                📘
+              </div>
+              <div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wide text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md mb-1">
+                  ሬሜዲያል (Remedial)
+                </span>
+                <h3 class="font-extrabold text-slate-900 text-sm group-hover:text-indigo-700">የሬሜዲያል ተማሪዎች ማዕከል እና ምዝገባ</h3>
+                <p class="text-xs text-slate-500 mt-0.5">ለሬሜዲያል ተማሪዎች ምዝገባ፣ መረጃ እና የጥናት ማዕከል</p>
+              </div>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-indigo-600 shrink-0 group-hover:translate-x-0.5 transition">→</span>
           </div>
         </a>
       </div>
@@ -225,18 +252,23 @@
         <span id="successLoc"></span>
       </div>
 
-      <!-- Bot Deep Link Box (shown if not linked) -->
+      <!-- Auto-linked inside Telegram confirmation -->
+      <div id="botAutoLinkedBox" class="hidden bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl text-xs font-bold text-emerald-800">
+        ✅ የቴሌግራም አካውንትዎ (Chat ID) በራሱ ከዋናው ዳታቤዝ ጋር ተገናኝቷል!
+      </div>
+
+      <!-- Direct Bot Open Box (if not yet linked) -->
       <div id="botLinkBox" class="hidden bg-gradient-to-br from-sky-50 to-blue-50 border border-sky-200 p-4 rounded-2xl space-y-3 text-left">
         <div class="flex items-center gap-2 text-sky-900 font-bold text-sm">
           <span>✈️</span>
-          <span>የመጨረሻ እርምጃ፡ ቦቱን ያገናኙ</span>
+          <span>የመጨረሻ እርምጃ፡ የቴሌግራም ቦቱን ያስጀምሩ</span>
         </div>
-        <p class="text-xs text-sky-900/80 leading-relaxed">
-          የቴሌግራም አካውንትዎ ከዳታቤዙ ጋር ገና አልተገናኘም። ከታች ያለውን ቁልፍ ነክተው <strong>Start</strong> ይበሉ፦
+        <p class="text-xs text-sky-900/85 leading-relaxed">
+          የቴሌግራም ቦቱን ገና አላስጀመሩም። ከታች ያለውን ቁልፍ ነክተው <strong>Start</strong> ይበሉና ሲጠይቅዎ ስልክ ቁጥርዎን ያጋሩ፦
         </p>
-        <a id="botDeepLink" href="#" target="_blank" rel="noopener noreferrer"
+        <a href="https://t.me/WKUGG_19_Bot" target="_blank" rel="noopener noreferrer"
           class="block w-full text-center bg-sky-600 hover:bg-sky-700 text-white py-3.5 px-4 rounded-xl font-bold text-sm shadow-md shadow-sky-600/20 transition">
-          ቦቱን አሁን ያገናኙ (@WKUGG_19_Bot)
+          ✈️ @WKUGG_19_Bot ክፈትና ጀምር
         </a>
       </div>
 
@@ -252,7 +284,6 @@
   <div id="updateModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm p-0 sm:p-4">
     <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 sm:p-6 max-h-[92vh] overflow-y-auto sheet-enter">
 
-      <!-- Drag Handle (Mobile feel) -->
       <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-4 sm:hidden"></div>
 
       <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
@@ -285,7 +316,7 @@
           </div>
         </div>
 
-        <!-- Broken Phone Fixer (only shown if current phone in sheet is invalid) -->
+        <!-- Broken Phone Fixer -->
         <div id="fixPhoneBox" class="hidden bg-amber-50 border border-amber-200 p-3.5 rounded-2xl">
           <label class="block text-xs font-bold text-amber-900 mb-1.5">
             ⚠️ ሺቱ ላይ ያለው ስልክዎ ጎደሎ ነው — ትክክለኛ ስልክ ያስገቡ (አማራጭ)
@@ -294,7 +325,7 @@
             class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 text-sm bg-white outline-none focus:border-amber-500" />
         </div>
 
-        <!-- Verification Input (supports 4 digits OR wkugg2019) -->
+        <!-- Verification Input -->
         <div class="bg-slate-50 border border-slate-200/90 p-4 rounded-2xl">
           <label for="updVerify" class="block text-xs font-bold text-slate-700 mb-2">
             ማረጋገጫ (የስልክዎ የመጨረሻ 4 ቁጥር ወይም የአስተባባሪ PIN)
@@ -323,29 +354,21 @@
   <script>
     // ==================== CONFIGURATION ====================
     const APP_CONFIG = {
-      // የአዲሱ Apps Script Deployment /exec URL እዚህ አስገባ
-      GAS_API_URL: "https://script.google.com/macros/s/AKfycbzWQgRT_R5cAxrN5EqUVqE5olt686QXnL93CAnfHleY-eLZmBui0QDfiaqedPFcP8s0/exec",
-      BOT_USERNAME: "WKUGG_19_Bot",
-
-      // 1. የነባር (ሲኒየር) ተማሪዎች ፎርም
-      FORM_1_TITLE: "የነባር (ሲኒየር) ተማሪዎች ምዝገባ",
-      FORM_1_DESC: "ከ2ኛ ዓመት እስከ ተመራቂ (GC) ተማሪዎች",
-      FORM_1_URL: "https://forms.gle/AybZkYw9DvdFw9rk7",
-
-      // 2. የ1ኛ ዓመት (ፍሬሽ) ተማሪዎች ፎርም
-      FORM_2_TITLE: "የ1ኛ ዓመት (ፍሬሽ) ተማሪዎች ምዝገባ",
-      FORM_2_DESC: "አዲስ ገቢ 1ኛ ዓመት (Freshman) ተማሪዎች",
-      FORM_2_URL: "https://forms.gle/bzV9c1HkjzuWmM3q7"
+      // ⚠️ አሁን እየሰራ ያለውን የ Apps Script /exec URL እዚህ አስገባ
+      GAS_API_URL: "https://script.google.com/macros/s/AKfycbzWQgRT_R5cAxrN5EqUVqE5olt686QXnL93CAnfHleY-eLZmBui0QDfiaqedPFcP8s0/exec"
     };
     // =======================================================
 
-    // Initialize registration form links
-    document.getElementById("regFormTitle1").textContent = APP_CONFIG.FORM_1_TITLE;
-    document.getElementById("regFormDesc1").textContent = APP_CONFIG.FORM_1_DESC;
-    document.getElementById("regFormLink1").href = APP_CONFIG.FORM_1_URL;
-    document.getElementById("regFormTitle2").textContent = APP_CONFIG.FORM_2_TITLE;
-    document.getElementById("regFormDesc2").textContent = APP_CONFIG.FORM_2_DESC;
-    document.getElementById("regFormLink2").href = APP_CONFIG.FORM_2_URL;
+    // በTelegram Mini App ውስጥ ከተከፈተ የተማሪውን Chat ID በራሱ ያነባል (የቦት ፋይል ሳይነካ!)
+    let telegramChatId = "";
+    if (window.Telegram && window.Telegram.WebApp) {
+      const tg = window.Telegram.WebApp;
+      tg.ready();
+      tg.expand();
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) {
+        telegramChatId = String(tg.initDataUnsafe.user.id);
+      }
+    }
 
     let searchTimer = null;
     let currentResults = [];
@@ -508,7 +531,6 @@
       document.body.style.overflow = "";
     }
 
-    // Close modal when clicking dark backdrop
     document.getElementById("updateModal").addEventListener("click", (e) => {
       if (e.target.id === "updateModal") closeModal();
     });
@@ -531,7 +553,8 @@
             block: document.getElementById("updBlock").value.trim(),
             dorm: document.getElementById("updDorm").value.trim(),
             verificationCode: document.getElementById("updVerify").value.trim(),
-            newPhone: document.getElementById("updNewPhone").value.trim()
+            newPhone: document.getElementById("updNewPhone").value.trim(),
+            telegramChatId: telegramChatId
           })
         });
         const data = await res.json();
@@ -556,14 +579,8 @@
       document.getElementById("successName").textContent = data.fullName;
       document.getElementById("successLoc").textContent = `🏢 ${data.newLocation} (${data.floor})`;
 
-      const botBox = document.getElementById("botLinkBox");
-      if (!data.hasTelegram && data.deepLinkToken) {
-        document.getElementById("botDeepLink").href =
-          `https://t.me/${APP_CONFIG.BOT_USERNAME}?start=${encodeURIComponent(data.deepLinkToken)}`;
-        botBox.classList.remove("hidden");
-      } else {
-        botBox.classList.add("hidden");
-      }
+      document.getElementById("botAutoLinkedBox").classList.toggle("hidden", !data.botLinkedNow);
+      document.getElementById("botLinkBox").classList.toggle("hidden", Boolean(data.hasTelegram));
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
