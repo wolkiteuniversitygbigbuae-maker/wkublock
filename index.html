@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>WKU ግቢ ጉባኤ — የአባላት ፖርታል</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <meta name="theme-color" content="#0b3838" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ኖላዊ WKU" />
+  <title>🐑 ኖላዊ WKU App — የአባላት እረኝነት መተግበሪያ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -23,575 +25,945 @@
     };
   </script>
   <style>
-    body { background-color: #f4f6f5; -webkit-tap-highlight-color: transparent; }
-    .hero-bg {
-      background: radial-gradient(circle at top right, #197472 0%, #0d4444 48%, #072828 100%);
-    }
-    .sheet-enter { animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    @keyframes slideUp {
-      from { transform: translateY(100%); opacity: 0.4; }
-      to { transform: translateY(0); opacity: 1; }
-    }
+    body { background: #f2f5f4; -webkit-tap-highlight-color: transparent; }
+    .topbar-bg { background: linear-gradient(135deg, #072727 0%, #0f4949 60%, #156665 100%); }
     .fade-in { animation: fadeIn 0.2s ease-out forwards; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="text-slate-800 min-h-screen antialiased pb-14">
+<body class="text-slate-800 min-h-screen antialiased pb-24 sm:pb-12">
 
-  <!-- HERO HEADER -->
-  <header class="hero-bg text-white pt-7 pb-14 px-4 rounded-b-[2rem] shadow-lg relative overflow-hidden">
-    <div class="max-w-lg mx-auto relative z-10">
-      <div class="flex items-center justify-between">
-        <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/15 text-gold-100 text-[11px] font-semibold px-3 py-1 rounded-full">
-          <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
-          የወልቂጤ ዩኒቨርስቲ ግቢ ጉባኤ
+  <!-- TOP APP BAR -->
+  <header class="topbar-bg text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 pt-3.5 pb-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-xl shadow-inner">🐑</div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight" data-i18n="appTitle">ኖላዊ WKU App</h1>
+            <p class="text-[11px] text-brand-100/90" data-i18n="appSubtitle">የወልቂጤ ዩኒቨርስቲ ግቢ ጉባኤ — ሁለንተናዊ የእረኝነት መተግበሪያ</p>
+          </div>
+        </div>
+        <span id="statusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 px-2.5 py-1 rounded-full shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="statusText">በመገናኘት ላይ...</span>
         </span>
-        <a href="https://t.me/WKUGG_19_Bot" target="_blank" rel="noopener noreferrer"
-          class="text-xs bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1 rounded-full font-medium transition">
-          ✈️ ቦት
-        </a>
       </div>
-      <h1 class="text-2xl font-extrabold mt-4 tracking-tight leading-snug">የአባላት ዶርም እና ምዝገባ ፖርታል</h1>
-      <p class="text-brand-100/90 text-xs sm:text-sm mt-1.5 leading-relaxed">
-        ብሎክ እና ዶርምዎን በሰከንዶች ያስተካክሉ፣ አዲስ ከሆኑ በክፍልዎ ይመዝገቡ፣ እንዲሁም ከቴሌግራም ቦቱ ጋር ይገናኙ።
-      </p>
+
+      <!-- 3-LANGUAGE SWITCHER -->
+      <div class="grid grid-cols-3 gap-1.5 mt-3 bg-black/20 p-1 rounded-xl">
+        <button id="lang-am" onclick="setLang('am')" class="py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-slate-950 shadow-sm transition">አማርኛ</button>
+        <button id="lang-om" onclick="setLang('om')" class="py-1.5 rounded-lg text-xs font-bold text-white/85 hover:bg-white/10 transition">Afaan Oromoo</button>
+        <button id="lang-en" onclick="setLang('en')" class="py-1.5 rounded-lg text-xs font-bold text-white/85 hover:bg-white/10 transition">English</button>
+      </div>
     </div>
   </header>
 
-  <!-- MAIN CONTAINER -->
-  <main class="max-w-lg mx-auto px-4 -mt-8 relative z-20 space-y-5">
-
-    <!-- SEGMENTED NAVIGATION -->
-    <div class="bg-white p-1.5 rounded-2xl shadow-md border border-slate-200/80 grid grid-cols-2 gap-1.5">
-      <button id="tabSearch" onclick="switchTab('search')"
-        class="py-3 px-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-brand-700 text-white shadow-sm transition-all">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
-        ዶርም አስተካክል
+  <!-- DESKTOP NAVIGATION -->
+  <nav class="max-w-4xl mx-auto px-4 mt-4 hidden sm:block">
+    <div class="grid grid-cols-5 gap-2 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200/80">
+      <button onclick="switchTab('weekly')" data-tab="weekly" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-bold flex flex-col items-center gap-1 transition">
+        <span class="text-lg">📋</span><span data-i18n="tabWeekly">ሳምንታዊ ሪፖርት</span>
       </button>
-      <button id="tabRegister" onclick="switchTab('register')"
-        class="py-3 px-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-50 transition-all">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
-        አዲስ ምዝገባ
+      <button onclick="switchTab('urgent')" data-tab="urgent" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-bold flex flex-col items-center gap-1 transition">
+        <span class="text-lg">🚨</span><span data-i18n="tabUrgent">አስቸኳይ ኬዝ</span>
+      </button>
+      <button onclick="switchTab('academic')" data-tab="academic" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-bold flex flex-col items-center gap-1 transition">
+        <span class="text-lg">📚</span><span data-i18n="tabAcademic">ትምህርት ድጋፍ</span>
+      </button>
+      <button onclick="switchTab('member')" data-tab="member" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-bold flex flex-col items-center gap-1 transition">
+        <span class="text-lg">🛡️</span><span data-i18n="tabMember">ዶርም / ምዝገባ</span>
+      </button>
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-bold flex flex-col items-center gap-1 transition">
+        <span class="text-lg">🔐</span><span data-i18n="tabDash">ዳሽቦርድ</span>
       </button>
     </div>
+  </nav>
 
-    <!-- ==================== TAB 1: SEARCH & UPDATE ==================== -->
-    <section id="searchSection" class="space-y-4 fade-in">
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] px-4 py-3.5 rounded-2xl shadow-xl text-sm font-bold text-white text-center fade-in"></div>
 
-      <!-- Search Card -->
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
-        <label for="searchInput" class="block text-xs font-bold text-slate-600 mb-2">
-          ሙሉ ስምዎን (በአማርኛ/English) ወይም ስልክ ቁጥርዎን ይጻፉ
+  <main class="max-w-4xl mx-auto px-4 mt-4 space-y-5">
+
+    <!-- ==================== TAB 1: WEEKLY REPORT ==================== -->
+    <section id="panel-weekly" class="tab-panel bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200/80 space-y-5 fade-in">
+      <div class="border-b border-slate-100 pb-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-brand-800" data-i18n="weeklyHeading">📋 የሳምንቱ የዶርም ህብረት እና የፍሎር ሪፖርት</h2>
+        <p class="text-xs text-slate-500 mt-1" data-i18n="weeklyDesc">በ10 ሰከንድ የዶርም ህብረት መደረጉን ያሳውቁ፤ ኬዝ ካለም ወዲያውኑ ያመልክቱ።</p>
+      </div>
+      <form id="weeklyForm" class="space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblBlock">1. ብሎክ</label>
+            <select id="wkBlock" required class="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none">
+              <option value="">-- ይምረጡ --</option>
+              <optgroup label="የሴቶች ብሎኮች">
+                <option value="B-225">B-225</option><option value="B-226">B-226</option><option value="B-227">B-227</option>
+                <option value="B-228">B-228</option><option value="B-229">B-229</option><option value="B-230">B-230</option>
+                <option value="B-231">B-231</option><option value="B-232">B-232</option><option value="B-233">B-233</option>
+                <option value="B-234">B-234</option><option value="B-235">B-235</option><option value="B-236">B-236</option>
+                <option value="B-237">B-237</option>
+              </optgroup>
+              <optgroup label="የወንዶች ብሎኮች">
+                <option value="B-201">B-201</option><option value="B-202">B-202</option><option value="B-203">B-203</option>
+                <option value="B-204">B-204</option><option value="B-205">B-205</option><option value="B-206">B-206</option>
+                <option value="B-208">B-208</option><option value="B-209">B-209</option><option value="B-210">B-210</option>
+                <option value="B-211">B-211</option><option value="B-212">B-212</option><option value="B-213">B-213</option>
+                <option value="B-214">B-214</option><option value="B-216">B-216</option><option value="B-217">B-217</option>
+                <option value="B-218">B-218</option><option value="B-219">B-219</option><option value="B-220">B-220</option>
+              </optgroup>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblFloor">2. ፎቅ</label>
+            <select id="wkFloor" required class="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none">
+              <option value="Ground Floor">Ground Floor</option>
+              <option value="1st Floor">1st Floor</option>
+              <option value="2nd Floor">2nd Floor</option>
+              <option value="3rd Floor">3rd Floor</option>
+            </select>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblDormOpt">3. ዶርም (አማራጭ)</label>
+            <input id="wkDorm" type="text" placeholder="ምሳሌ: 102" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblWeek">ሳምንት</label>
+            <select id="wkWeek" class="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none">
+              <option value="ሳምንት 1">ሳምንት 1</option><option value="ሳምንት 2">ሳምንት 2</option><option value="ሳምንት 3">ሳምንት 3</option>
+              <option value="ሳምንት 4">ሳምንት 4</option><option value="ሳምንት 5">ሳምንት 5</option><option value="ሳምንት 6">ሳምንት 6</option>
+              <option value="ሳምንት 7">ሳምንት 7</option><option value="ሳምንት 8">ሳምንት 8</option><option value="ሳምንት 9">ሳምንት 9</option>
+              <option value="ሳምንት 10">ሳምንት 10</option><option value="ሳምንት 11">ሳምንት 11</option><option value="ሳምንት 12">ሳምንት 12</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblAttendees">ተሳታፊ ብዛት</label>
+            <input id="wkAttendees" type="number" min="0" value="0" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="cursor-pointer"><input type="radio" name="wkHeld" value="አዎ" checked class="peer hidden" />
+            <div class="py-3 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 text-center text-sm font-bold peer-checked:text-emerald-800">✅ አዎ፣ ህብረት ተደርጓል</div>
+          </label>
+          <label class="cursor-pointer"><input type="radio" name="wkHeld" value="አይ" class="peer hidden" />
+            <div class="py-3 rounded-xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50 text-center text-sm font-bold peer-checked:text-amber-800">❌ አልተደረገም</div>
+          </label>
+        </div>
+        <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-red-50 border border-red-200 cursor-pointer">
+          <input id="wkHasCase" type="checkbox" class="w-5 h-5 accent-red-600" />
+          <span class="text-xs font-bold text-red-900">⚠️ በዚህ ዶርም/ፎቅ ውስጥ አስቸኳይ እገዛ የሚፈልግ ኬዝ አለ</span>
         </label>
-        <div class="relative">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
-          </span>
-          <input id="searchInput" type="text" autocomplete="off"
-            placeholder="ምሳሌ፡ ሀይማኖት፣ Abebe ወይም 0911..."
-            class="w-full pl-11 pr-10 py-3.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 outline-none text-sm font-medium transition" />
-          <button id="clearSearchBtn" onclick="clearSearch()" type="button"
-            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200 text-slate-600 hover:bg-slate-300 flex items-center justify-center text-xs font-bold">
-            ✕
-          </button>
-        </div>
-        <div class="flex items-center justify-between mt-2.5 text-[11px] text-slate-500">
-          <span>ቢያንስ 2 ፊደል ወይም 3 ቁጥር ይጻፉ</span>
-          <span id="resultCount" class="font-semibold text-brand-700"></span>
-        </div>
-      </div>
+        <input id="wkReporter" type="text" required placeholder="የሪፖርት ላኪ ሙሉ ስም..." class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none" />
+        <textarea id="wkNotes" rows="2" placeholder="ተጨማሪ ማስታወሻ..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none"></textarea>
+        <button type="submit" id="wkBtn" class="w-full bg-brand-700 hover:bg-brand-800 text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition">🚀 የሳምንቱን ሪፖርት ላክ</button>
+      </form>
+    </section>
 
-      <!-- Loading Skeleton -->
-      <div id="loadingSkeleton" class="hidden space-y-2.5">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/70 animate-pulse flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-slate-200 shrink-0"></div>
-          <div class="flex-1 space-y-2">
-            <div class="h-3.5 bg-slate-200 rounded w-1/2"></div>
-            <div class="h-2.5 bg-slate-100 rounded w-3/4"></div>
+    <!-- ==================== TAB 2: URGENT CASE ==================== -->
+    <section id="panel-urgent" class="tab-panel hidden space-y-4 fade-in">
+      <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200/80 space-y-3">
+        <h2 class="text-base font-extrabold text-red-700">🚨 1. ባለጉዳዩን / ተማሪውን ይፈልጉ</h2>
+        <div id="searchSlot-urgent"></div>
+        <div id="selectedCard-urgent" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2"></div>
+      </div>
+      <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200/80 space-y-4">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">📝 2. የችግሩን ዝርዝር ይሙሉ</h2>
+          <p class="text-[11px] text-slate-500 mt-0.5">🔒 መረጃው መጀመሪያ ለአባላት ጉዳይ ሰብሳቢ ብቻ ይደርሳል፤ ተጣርቶ ለምክክር ወይም ለእቅበተ እምነት ክፍል ይመራል።</p>
+        </div>
+        <form id="urgentForm" class="space-y-4">
+          <input id="urgReporter" type="text" required placeholder="የአቅራቢው (ሪፖርት ላኪው) ስም..." class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <select id="urgType" class="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none">
+              <option value="🧠 የምክክር / የስነ-ልቦና ድጋፍ">🧠 የምክክር / የስነ-ልቦና ድጋፍ</option>
+              <option value="✝️ የእቅበተ እምነት / የእምነት ጥያቄ">✝️ የእቅበተ እምነት / የእምነት ጥያቄ</option>
+              <option value="🩺 የጤና / የህክምና ችግር">🩺 የጤና / የህክምና ችግር</option>
+              <option value="💰 የኢኮኖሚ / የቁሳቁስ እገዛ">💰 የኢኮኖሚ / የቁሳቁስ እገዛ</option>
+              <option value="🏠 የዶርም / የግቢ ህይወት ችግር">🏠 የዶርም / የግቢ ህይወት ችግር</option>
+              <option value="📌 ሌላ ጉዳይ">📌 ሌላ ጉዳይ</option>
+            </select>
+            <select id="urgLevel" class="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none">
+              <option value="🔴 በጣም አስቸኳይ (ዛሬውኑ)">🔴 በጣም አስቸኳይ (ዛሬውኑ)</option>
+              <option value="🟡 መካከለኛ (በዚህ ሳምንት)">🟡 መካከለኛ (በዚህ ሳምንት)</option>
+              <option value="🟢 መደበኛ ክትትል">🟢 መደበኛ ክትትል</option>
+            </select>
           </div>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/70 animate-pulse flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-slate-200 shrink-0"></div>
-          <div class="flex-1 space-y-2">
-            <div class="h-3.5 bg-slate-200 rounded w-2/5"></div>
-            <div class="h-2.5 bg-slate-100 rounded w-2/3"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Error Banner -->
-      <div id="searchErrorBox" class="hidden bg-red-50 border border-red-200 text-red-700 p-4 rounded-2xl text-xs font-medium leading-relaxed"></div>
-
-      <!-- Search Results -->
-      <div id="resultsList" class="space-y-3"></div>
-
-      <!-- Empty / Not Found Prompt -->
-      <div id="notFoundBox" class="hidden bg-white border border-amber-200 p-5 rounded-2xl text-center shadow-sm fade-in">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-3">🔎</div>
-        <h3 class="font-bold text-slate-900 text-sm">ስምዎ በዝርዝሩ ውስጥ አልተገኘም</h3>
-        <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">
-          በእንግሊዝኛ ወይም በአማርኛ ቀይረው ይሞክሩ፤ ገና ካልተመዘገቡ ግን የሲኒየር፣ የፍሬሽ ወይም የሬሜዲያል ምዝገባ ፎርሙን ይሙሉ።
-        </p>
-        <button onclick="switchTab('register')"
-          class="w-full bg-brand-700 hover:bg-brand-800 text-white py-3 px-4 rounded-xl text-sm font-bold shadow-sm transition">
-          ወደ አዲስ ምዝገባ ፎርሞች ሂድ →
-        </button>
-      </div>
-
-      <!-- Initial Helpful Tip -->
-      <div id="initialTip" class="bg-brand-50/70 border border-brand-100 rounded-2xl p-4 flex gap-3 items-start">
-        <div class="w-9 h-9 rounded-xl bg-white text-brand-700 shadow-sm flex items-center justify-center shrink-0 text-base">💡</div>
-        <div class="text-xs text-brand-900/85 space-y-1 leading-relaxed">
-          <p class="font-bold text-brand-900">ፈጣን መመሪያ</p>
-          <p>1. ስምዎን ወይም ስልክዎን ፈልገው <strong>«አስተካክል»</strong> ይበሉ።</p>
-          <p>2. አዲሱን ብሎክ/ዶርም እና የስልክዎን የመጨረሻ 4 ቁጥር ያስገቡ (አስተባባሪዎች PIN ይጠቀሙ)።</p>
-          <p>3. ቦቱን ካልጀመሩ መጨረሻ ላይ <strong>@WKUGG_19_Bot</strong> ከፍተው ይቀላቀሉ።</p>
-        </div>
+          <textarea id="urgDetails" rows="3" required placeholder="የጉዳዩ ዝርዝር (በሚስጥር ይያዛል)..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none"></textarea>
+          <button type="submit" id="urgBtn" class="w-full bg-red-600 hover:bg-red-700 text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition">🚨 ኬዙን በሚስጥር ላክ</button>
+        </form>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: OFFICIAL REGISTRATION FORMS ==================== -->
-    <section id="registerSection" class="hidden space-y-4 fade-in">
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 space-y-3.5">
-        <div class="pb-1">
-          <span class="text-[11px] font-bold text-gold-600 bg-gold-100 px-2.5 py-1 rounded-full">ኦፊሴላዊ ምዝገባ</span>
-          <h2 class="text-lg font-extrabold text-slate-900 mt-2">የትምህርት ዘመንዎን መርጠው ይመዝገቡ</h2>
-          <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-            ገና ያልተመዘገቡ ተማሪዎች ትክክለኛውን ክፍል መርጠው ሲመዘገቡ በራሱ ንስሐ አባት እና ቤተሰብ (Family ID) ይመደብልዎታል።
+    <!-- ==================== TAB 3: ACADEMIC SUPPORT ==================== -->
+    <section id="panel-academic" class="tab-panel hidden space-y-4 fade-in">
+      <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200/80 space-y-3">
+        <h2 class="text-base font-extrabold text-brand-800">📚 1. ተማሪውን ይፈልጉ</h2>
+        <div id="searchSlot-academic"></div>
+        <div id="selectedCard-academic" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2"></div>
+      </div>
+      <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200/80 space-y-4">
+        <h2 class="text-base font-extrabold text-slate-900">📝 2. የትምህርት ድጋፍ ጥያቄ</h2>
+        <form id="academicForm" class="space-y-4">
+          <select id="acadType" class="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none">
+            <option value="📘 ቱቶሪያል / የትምህርት ድጋፍ">📘 ቱቶሪያል / የትምህርት ድጋፍ</option>
+            <option value="📖 የመጻሕፍት / የማቴሪያል እገዛ">📖 የመጻሕፍት / የማቴሪያል እገዛ</option>
+            <option value="🧭 የጥናት ፕሮግራም እና ሜንተርሺፕ">🧭 የጥናት ፕሮግራም እና ሜንተርሺፕ</option>
+          </select>
+          <input id="acadSubject" type="text" required placeholder="የትምህርት ዓይነት / ኮርስ (ምሳሌ፡ ሂሳብ፣ ፊዚክስ)..." class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none" />
+          <textarea id="acadDetails" rows="2" placeholder="ተጨማሪ ማብራሪያ..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none"></textarea>
+          <button type="submit" id="acadBtn" class="w-full bg-brand-700 hover:bg-brand-800 text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition">📚 የትምህርት ድጋፍ መዝግብ</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DORM, FOLLOWUP & REGISTRATION ==================== -->
+    <section id="panel-member" class="tab-panel hidden space-y-4 fade-in">
+      <div class="grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200/80">
+        <button onclick="switchSub('dorm')" id="subBtn-dorm" class="py-2.5 rounded-xl text-xs font-bold bg-brand-700 text-white transition">🏢 ዶርም አስተካክል</button>
+        <button onclick="switchSub('followup')" id="subBtn-followup" class="py-2.5 rounded-xl text-xs font-bold text-slate-600 transition">🛡️ የመሪ ክትትል</button>
+        <button onclick="switchSub('register')" id="subBtn-register" class="py-2.5 rounded-xl text-xs font-bold text-slate-600 transition">➕ አዲስ ምዝገባ</button>
+      </div>
+
+      <div id="memberSearchCard" class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200/80 space-y-3">
+        <h2 class="text-base font-extrabold text-brand-800">🔍 1. አባሉን ይፈልጉ (Master_Students)</h2>
+        <div id="searchSlot-member"></div>
+        <div id="selectedCard-member" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2"></div>
+      </div>
+
+      <div id="subPanel-dorm" class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200/80 space-y-4">
+        <h2 class="text-base font-extrabold text-slate-900">🏢 2. ብሎክ እና ዶርም ማስተካከያ</h2>
+        <form id="dormForm" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <input id="updBlock" type="text" required placeholder="አዲስ ብሎክ (B-230)" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold uppercase outline-none" />
+            <input id="updDorm" type="text" required placeholder="አዲስ ዶርም (102)" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none" />
+          </div>
+          <div id="fixPhoneBox" class="hidden bg-amber-50 border border-amber-200 p-3 rounded-2xl">
+            <label class="block text-xs font-bold text-amber-900 mb-1">⚠️ ጎደሎ ስልክ ማስተካከያ (አማራጭ)</label>
+            <input id="updNewPhone" type="tel" placeholder="09xxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-amber-300 text-sm bg-white outline-none" />
+          </div>
+          <input id="updVerify" type="password" maxlength="20" autocapitalize="off" required placeholder="🔐 የስልክ የመጨረሻ 4 ቁጥር ወይም PIN" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50 text-center tracking-widest font-bold text-sm outline-none" />
+          <button type="submit" id="dormBtn" class="w-full bg-brand-700 hover:bg-brand-800 text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition">✅ ብሎክ እና ዶርም አስተካክል</button>
+        </form>
+      </div>
+
+      <div id="subPanel-followup" class="hidden bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200/80 space-y-4">
+        <h2 class="text-base font-extrabold text-slate-900">🛡️ 2. የእረኝነት ክትትል (ለመሪዎች)</h2>
+        <form id="followupForm" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <input id="flwPin" type="password" maxlength="20" autocapitalize="off" required placeholder="🔐 የመሪ PIN" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none" />
+            <input id="flwLeader" type="text" required placeholder="የተከታታዩ ስም" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none" />
+          </div>
+          <select id="flwStatus" class="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none">
+            <option value="🟢 በጥሩ ሁኔታ ላይ ነው">🟢 በጥሩ ሁኔታ ላይ ነው</option>
+            <option value="🟡 ተጨማሪ ክትትል ይፈልጋል">🟡 ተጨማሪ ክትትል ይፈልጋል</option>
+            <option value="⛪ ወደ ንስሐ አባት ተመርቷል">⛪ ወደ ንስሐ አባት ተመርቷል</option>
+          </select>
+          <textarea id="flwNotes" rows="3" required placeholder="የክትትል ማስታወሻ..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none"></textarea>
+          <button type="submit" id="flwBtn" class="w-full bg-brand-700 hover:bg-brand-800 text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition">🛡️ ክትትሉን መዝግብ</button>
+        </form>
+      </div>
+
+      <div id="subPanel-register" class="hidden bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200/80 space-y-3">
+        <h2 class="text-base font-extrabold text-slate-900">➕ ኦፊሴላዊ የአባላት ምዝገባ ፎርሞች</h2>
+        <a href="https://forms.gle/AybZkYw9DvdFw9rk7" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl border-2 border-brand-100 hover:border-brand-600 bg-brand-50/40">
+          <div><h3 class="font-extrabold text-sm">🎓 የነባር (ሲኒየር) ተማሪዎች ምዝገባ</h3><p class="text-xs text-slate-500">ከ2ኛ ዓመት እስከ ተመራቂ (GC)</p></div><span class="font-bold text-brand-700">→</span>
+        </a>
+        <a href="https://forms.gle/bzV9c1HkjzuWmM3q7" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl border-2 border-amber-200 hover:border-gold-500 bg-amber-50/40">
+          <div><h3 class="font-extrabold text-sm">🌱 የ1ኛ ዓመት (ፍሬሽ) ተማሪዎች ምዝገባ</h3><p class="text-xs text-slate-500">አዲስ ገቢ 1ኛ ዓመት (Freshman)</p></div><span class="font-bold text-gold-600">→</span>
+        </a>
+        <a href="https://wolkiteuniversitygbigbuae-maker.github.io/wkugg-portal/remedial.hub.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl border-2 border-indigo-200 hover:border-indigo-600 bg-indigo-50/40">
+          <div><h3 class="font-extrabold text-sm">📘 የሬሜዲያል ተማሪዎች ማዕከል እና ምዝገባ</h3><p class="text-xs text-slate-500">Remedial Hub & Registration</p></div><span class="font-bold text-indigo-600">→</span>
+        </a>
+        <a href="https://t.me/WKUGG_19_Bot" target="_blank" rel="noopener noreferrer" class="block text-center bg-sky-600 hover:bg-sky-700 text-white py-3 rounded-xl font-bold text-xs">✈️ ቦቱን ያስጀምሩ (@WKUGG_19_Bot)</a>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SECURE ROLE-BASED DASHBOARD ==================== -->
+    <section id="panel-dashboard" class="tab-panel hidden space-y-4 fade-in">
+
+      <!-- LOGIN VIEW -->
+      <div id="dashLoginView" class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 max-w-md mx-auto space-y-5">
+        <div class="text-center space-y-2">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center text-2xl">🔐</div>
+          <h2 class="text-lg font-extrabold text-slate-900">የተፈቀደላቸው ክፍሎች መግቢያ</h2>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            ለአባላት ጉዳይ ሰብሳቢ (Admin)፣ ለምክክር ክፍል እና ለእቅበተ እምነት ክፍል ብቻ። መግቢያው ከ30 ደቂቃ በኋላ በራሱ ይዘጋል።
           </p>
         </div>
-
-        <!-- 1. Senior Students -->
-        <a href="https://forms.gle/AybZkYw9DvdFw9rk7" target="_blank" rel="noopener noreferrer"
-          class="group block p-4 rounded-2xl border-2 border-brand-100 hover:border-brand-600 bg-brand-50/40 hover:bg-brand-50 transition-all">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-brand-700 text-white flex items-center justify-center shrink-0 text-xl shadow-sm">
-                🎓
-              </div>
-              <div>
-                <span class="inline-block text-[10px] font-bold uppercase tracking-wide text-brand-700 bg-brand-100 px-2 py-0.5 rounded-md mb-1">
-                  2ኛ ዓመት – ተመራቂ (GC)
-                </span>
-                <h3 class="font-extrabold text-slate-900 text-sm group-hover:text-brand-700">የነባር (ሲኒየር) ተማሪዎች ምዝገባ</h3>
-                <p class="text-xs text-slate-500 mt-0.5">ከ2ኛ ዓመት እስከ ተመራቂ (GC) ለሆኑ ነባር ተማሪዎች</p>
-              </div>
-            </div>
-            <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-brand-700 shrink-0 group-hover:translate-x-0.5 transition">→</span>
+        <form id="loginForm" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">መለያ ስም (Username)</label>
+            <input id="loginUser" type="text" autocapitalize="off" autocomplete="username" required placeholder="ምሳሌ: admin / mikir / ekibete"
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:bg-white focus:border-brand-600 outline-none" />
           </div>
-        </a>
-
-        <!-- 2. Freshman Students -->
-        <a href="https://forms.gle/bzV9c1HkjzuWmM3q7" target="_blank" rel="noopener noreferrer"
-          class="group block p-4 rounded-2xl border-2 border-amber-200/80 hover:border-gold-500 bg-amber-50/35 hover:bg-gold-100/40 transition-all">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-gold-500 text-white flex items-center justify-center shrink-0 text-xl shadow-sm">
-                🌱
-              </div>
-              <div>
-                <span class="inline-block text-[10px] font-bold uppercase tracking-wide text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md mb-1">
-                  1ኛ ዓመት (Freshman)
-                </span>
-                <h3 class="font-extrabold text-slate-900 text-sm group-hover:text-gold-600">የ1ኛ ዓመት (ፍሬሽ) ተማሪዎች ምዝገባ</h3>
-                <p class="text-xs text-slate-500 mt-0.5">አዲስ ገቢ የ1ኛ ዓመት (Freshman) ተማሪዎች መመዝገቢያ</p>
-              </div>
-            </div>
-            <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-gold-600 shrink-0 group-hover:translate-x-0.5 transition">→</span>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">የይለፍ ቃል (Password)</label>
+            <input id="loginPass" type="password" autocomplete="current-password" required placeholder="••••••••"
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:bg-white focus:border-brand-600 outline-none" />
           </div>
-        </a>
-
-        <!-- 3. Remedial Students -->
-        <a href="https://wolkiteuniversitygbigbuae-maker.github.io/wkugg-portal/remedial.hub.html" target="_blank" rel="noopener noreferrer"
-          class="group block p-4 rounded-2xl border-2 border-indigo-200/80 hover:border-indigo-600 bg-indigo-50/40 hover:bg-indigo-50 transition-all">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 text-xl shadow-sm">
-                📘
-              </div>
-              <div>
-                <span class="inline-block text-[10px] font-bold uppercase tracking-wide text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md mb-1">
-                  ሬሜዲያል (Remedial)
-                </span>
-                <h3 class="font-extrabold text-slate-900 text-sm group-hover:text-indigo-700">የሬሜዲያል ተማሪዎች ማዕከል እና ምዝገባ</h3>
-                <p class="text-xs text-slate-500 mt-0.5">ለሬሜዲያል ተማሪዎች ምዝገባ፣ መረጃ እና የጥናት ማዕከል</p>
-              </div>
-            </div>
-            <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-indigo-600 shrink-0 group-hover:translate-x-0.5 transition">→</span>
-          </div>
-        </a>
+          <button type="submit" id="loginBtn" class="w-full bg-brand-700 hover:bg-brand-800 text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition">
+            🔓 ግባ
+          </button>
+        </form>
       </div>
 
-      <!-- Bot Direct Start Card -->
-      <div class="bg-sky-50 border border-sky-200/80 p-4 rounded-2xl flex items-center justify-between gap-3">
-        <div>
-          <h3 class="font-bold text-sky-950 text-sm">✈️ ቦቱን ቀድመው ያስጀምሩ</h3>
-          <p class="text-xs text-sky-800/80 mt-0.5">ከተመዘገቡ በኋላ መረጃዎች እንዲደርስዎ @WKUGG_19_Bot ይቀላቀሉ።</p>
+      <!-- AUTHENTICATED DASHBOARD VIEW -->
+      <div id="dashAppView" class="hidden space-y-4">
+        <!-- User Role Banner -->
+        <div class="bg-brand-800 text-white p-4 rounded-3xl shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span id="dashRoleBadge" class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-gold-500 text-slate-950 px-2.5 py-0.5 rounded-full"></span>
+            <h2 id="dashUserTitle" class="text-base font-extrabold mt-1"></h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="refreshDashboard()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">🔄 አድስ</button>
+            <button onclick="logoutDash()" class="bg-red-500/80 hover:bg-red-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">ውጣ</button>
+          </div>
         </div>
-        <a href="https://t.me/WKUGG_19_Bot" target="_blank" rel="noopener noreferrer"
-          class="shrink-0 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm transition">
-          ክፈት
-        </a>
-      </div>
-    </section>
 
-    <!-- ==================== SUCCESS VIEW ==================== -->
-    <section id="successSection" class="hidden bg-white p-6 rounded-3xl shadow-md border border-emerald-200 text-center space-y-5 fade-in">
-      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-3xl font-bold shadow-inner">
-        ✓
-      </div>
-      <div>
-        <h2 class="text-xl font-extrabold text-slate-900">በተሳካ ሁኔታ ተዘምኗል!</h2>
-        <p id="successName" class="text-sm font-bold text-brand-700 mt-1"></p>
-      </div>
-
-      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-sm font-semibold text-slate-800">
-        <span id="successLoc"></span>
-      </div>
-
-      <!-- Auto-linked inside Telegram confirmation -->
-      <div id="botAutoLinkedBox" class="hidden bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl text-xs font-bold text-emerald-800">
-        ✅ የቴሌግራም አካውንትዎ (Chat ID) በራሱ ከዋናው ዳታቤዝ ጋር ተገናኝቷል!
-      </div>
-
-      <!-- Direct Bot Open Box (if not yet linked) -->
-      <div id="botLinkBox" class="hidden bg-gradient-to-br from-sky-50 to-blue-50 border border-sky-200 p-4 rounded-2xl space-y-3 text-left">
-        <div class="flex items-center gap-2 text-sky-900 font-bold text-sm">
-          <span>✈️</span>
-          <span>የመጨረሻ እርምጃ፡ የቴሌግራም ቦቱን ያስጀምሩ</span>
+        <!-- KPI Strip -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 text-center">
+            <p class="text-[11px] font-bold text-slate-500" id="kpiLbl1">ክፍት ጉዳዮች</p>
+            <p id="kpiVal1" class="text-2xl font-extrabold text-red-600 mt-0.5">0</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 text-center">
+            <p class="text-[11px] font-bold text-slate-500" id="kpiLbl2">በማጣሪያ ላይ</p>
+            <p id="kpiVal2" class="text-2xl font-extrabold text-amber-600 mt-0.5">0</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 text-center">
+            <p class="text-[11px] font-bold text-slate-500">የተፈቱ</p>
+            <p id="kpiVal3" class="text-2xl font-extrabold text-emerald-600 mt-0.5">0</p>
+          </div>
         </div>
-        <p class="text-xs text-sky-900/85 leading-relaxed">
-          የቴሌግራም ቦቱን ገና አላስጀመሩም። ከታች ያለውን ቁልፍ ነክተው <strong>Start</strong> ይበሉና ሲጠይቅዎ ስልክ ቁጥርዎን ያጋሩ፦
-        </p>
-        <a href="https://t.me/WKUGG_19_Bot" target="_blank" rel="noopener noreferrer"
-          class="block w-full text-center bg-sky-600 hover:bg-sky-700 text-white py-3.5 px-4 rounded-xl font-bold text-sm shadow-md shadow-sky-600/20 transition">
-          ✈️ @WKUGG_19_Bot ክፈትና ጀምር
-        </a>
-      </div>
 
-      <button onclick="resetAll()"
-        class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
-        ← ሌላ ተማሪ ፈልግ እና አስተካክል
-      </button>
+        <!-- Admin Sub-Tabs (hidden for Counseling/Apologetics) -->
+        <div id="adminSubTabs" class="hidden grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200/80">
+          <button onclick="switchDashSub('cases')" id="dSub-cases" class="py-2 rounded-xl text-xs font-bold bg-brand-700 text-white">🚨 ኬዞች እና ማጣሪያ</button>
+          <button onclick="switchDashSub('weekly')" id="dSub-weekly" class="py-2 rounded-xl text-xs font-bold text-slate-600">📋 የዶርም ሪፖርት</button>
+          <button onclick="switchDashSub('academic')" id="dSub-academic" class="py-2 rounded-xl text-xs font-bold text-slate-600">📚 ትምህርት ድጋፍ</button>
+        </div>
+
+        <!-- Cases Container -->
+        <div id="dashCasesContainer" class="space-y-3"></div>
+
+        <!-- Admin Weekly Reports Container -->
+        <div id="dashWeeklyContainer" class="hidden space-y-2.5"></div>
+
+        <!-- Admin Academic Container -->
+        <div id="dashAcademicContainer" class="hidden space-y-2.5"></div>
+      </div>
     </section>
 
   </main>
 
-  <!-- ==================== SLIDE-UP UPDATE MODAL ==================== -->
-  <div id="updateModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm p-0 sm:p-4">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 sm:p-6 max-h-[92vh] overflow-y-auto sheet-enter">
-
-      <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-4 sm:hidden"></div>
-
-      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+  <!-- TRIAGE / UPDATE MODAL -->
+  <div id="caseModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 sm:p-6 max-h-[92vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between border-b border-slate-100 pb-3">
         <div>
-          <span class="inline-block text-[11px] font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full">የዶርም ማስተካከያ</span>
-          <h2 id="selName" class="text-lg font-extrabold text-slate-900 mt-1"></h2>
-          <p id="selMeta" class="text-xs text-slate-500 mt-0.5"></p>
+          <span id="modalCaseId" class="text-[11px] font-extrabold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full"></span>
+          <h3 id="modalTitle" class="text-base font-extrabold text-slate-900 mt-1"></h3>
         </div>
-        <button onclick="closeModal()" type="button"
-          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">
-          ✕
-        </button>
+        <button onclick="closeCaseModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold">✕</button>
       </div>
 
-      <form id="updateForm" class="space-y-4 mt-4">
-        <input type="hidden" id="updRowNum" />
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">አዲስ ብሎክ</label>
-            <input id="updBlock" type="text" required placeholder="ምሳሌ: B-230"
-              class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 outline-none text-sm font-semibold uppercase" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">
-              አዲስ ዶርም <span id="floorBadge" class="text-brand-600 font-bold"></span>
-            </label>
-            <input id="updDorm" type="text" required placeholder="ምሳሌ: 102"
-              class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 outline-none text-sm font-semibold" />
-          </div>
+      <!-- Admin Triage Form -->
+      <form id="triageForm" class="hidden space-y-3.5">
+        <input type="hidden" id="trRowNum" />
+        <div class="bg-slate-50 border border-slate-200 p-3 rounded-2xl text-xs space-y-1">
+          <p class="font-bold text-slate-700">ጥሬ ሪፖርት (ለአንተ ብቻ የሚታይ)፦</p>
+          <p id="trRawDetails" class="text-slate-600 whitespace-pre-wrap"></p>
         </div>
-
-        <!-- Broken Phone Fixer -->
-        <div id="fixPhoneBox" class="hidden bg-amber-50 border border-amber-200 p-3.5 rounded-2xl">
-          <label class="block text-xs font-bold text-amber-900 mb-1.5">
-            ⚠️ ሺቱ ላይ ያለው ስልክዎ ጎደሎ ነው — ትክክለኛ ስልክ ያስገቡ (አማራጭ)
-          </label>
-          <input id="updNewPhone" type="tel" placeholder="09xxxxxxxx"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 text-sm bg-white outline-none focus:border-amber-500" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">የሚላክበት ክፍል</label>
+          <select id="trDept" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none">
+            <option value="COUNSELING">🧠 ምክክር ክፍል (Counseling)</option>
+            <option value="APOLOGETICS">✝️ እቅበተ እምነት ክፍል (Apologetics)</option>
+            <option value="INTERNAL">🛡️ አባላት ጉዳይ ብቻ (ለሌላ ክፍል አይታይም)</option>
+          </select>
         </div>
-
-        <!-- Verification Input -->
-        <div class="bg-slate-50 border border-slate-200/90 p-4 rounded-2xl">
-          <label for="updVerify" class="block text-xs font-bold text-slate-700 mb-2">
-            ማረጋገጫ (የስልክዎ የመጨረሻ 4 ቁጥር ወይም የአስተባባሪ PIN)
-          </label>
-          <div class="relative">
-            <input id="updVerify" type="password" maxlength="20" autocapitalize="off" autocomplete="off" required
-              placeholder="4 ቁጥር ወይም PIN"
-              class="w-full pl-4 pr-12 py-3 rounded-xl border border-slate-300 bg-white text-center tracking-widest text-base font-bold focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 outline-none" />
-            <button type="button" onclick="toggleVerifyVisibility()" id="togglePinBtn"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-sm px-1.5 py-1">
-              👁️
-            </button>
-          </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">የተጣራ መረጃ / ማጠቃለያ (ለክፍሉ የሚደርሰው ጽሑፍ)</label>
+          <textarea id="trSummary" rows="3" required placeholder="ለምክክር ወይም ለእቅበተ እምነት ክፍሉ ብቻ የሚያስፈልገውን የተጣራ ፍሬ ሃሳብ ይጻፉ..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:border-brand-600 outline-none"></textarea>
         </div>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 cursor-pointer">
+          <input id="trSharePhone" type="checkbox" class="w-4 h-4 accent-brand-700" />
+          <span class="text-xs font-bold text-amber-950">📞 የተማሪው ስልክ ቁጥር ለተመረጠው ክፍል ይታይ</span>
+        </label>
+        <select id="trStatus" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none">
+          <option value="📤 ተላልፏል">📤 ተላልፏል (ለክፍሉ ይታይ)</option>
+          <option value="🔄 በሂደት ላይ">🔄 በሂደት ላይ</option>
+          <option value="✅ ተፈቷል">✅ ተፈቷል</option>
+        </select>
+        <button type="submit" id="trSubmitBtn" class="w-full bg-brand-700 hover:bg-brand-800 text-white py-3 rounded-xl font-bold text-sm">✅ አጣርተህ አስተላልፍ</button>
+      </form>
 
-        <p id="updError" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl"></p>
-
-        <button type="submit" id="updBtn"
-          class="w-full bg-brand-700 hover:bg-brand-800 active:scale-[0.99] text-white py-3.5 rounded-xl font-bold text-sm shadow-md shadow-brand-700/20 transition">
-          አስተካክል እና አረጋግጥ
-        </button>
+      <!-- Department Status Update Form (Counseling / Apologetics) -->
+      <form id="deptUpdateForm" class="hidden space-y-3.5">
+        <input type="hidden" id="duRowNum" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">የጉዳዩ አሁናዊ ሁኔታ</label>
+          <select id="duStatus" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none">
+            <option value="🔄 በሂደት ላይ">🔄 በሂደት ላይ (እየተከታተልን ነው)</option>
+            <option value="✅ ተፈቷል">✅ ተፈቷል / ተጠናቋል</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">የክፍሉ የክትትል / የመፍትሄ ማስታወሻ</label>
+          <textarea id="duNotes" rows="3" required placeholder="የተደረገውን እገዛ ወይም ውጤት በአጭሩ ይጻፉ..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:border-brand-600 outline-none"></textarea>
+        </div>
+        <button type="submit" id="duSubmitBtn" class="w-full bg-brand-700 hover:bg-brand-800 text-white py-3 rounded-xl font-bold text-sm">💾 ሁኔታውን አዘምን</button>
       </form>
     </div>
   </div>
 
+  <!-- MOBILE BOTTOM NAV (5 TABS) -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] z-40">
+    <div class="grid grid-cols-5">
+      <button onclick="switchTab('weekly')" data-tab="weekly" class="tab-btn-mob py-2 flex flex-col items-center gap-0.5 text-[10px] font-bold"><span class="text-base">📋</span><span>ሪፖርት</span></button>
+      <button onclick="switchTab('urgent')" data-tab="urgent" class="tab-btn-mob py-2 flex flex-col items-center gap-0.5 text-[10px] font-bold"><span class="text-base">🚨</span><span>ኬዝ</span></button>
+      <button onclick="switchTab('academic')" data-tab="academic" class="tab-btn-mob py-2 flex flex-col items-center gap-0.5 text-[10px] font-bold"><span class="text-base">📚</span><span>ትምህርት</span></button>
+      <button onclick="switchTab('member')" data-tab="member" class="tab-btn-mob py-2 flex flex-col items-center gap-0.5 text-[10px] font-bold"><span class="text-base">🛡️</span><span>ዶርም</span></button>
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="tab-btn-mob py-2 flex flex-col items-center gap-0.5 text-[10px] font-bold"><span class="text-base">🔐</span><span>ዳሽቦርድ</span></button>
+    </div>
+  </nav>
+
+  <!-- SHARED SEARCH WIDGET -->
+  <div id="sharedSearchWidget" class="hidden space-y-2">
+    <input id="globalSearchInput" type="text" autocomplete="off" placeholder="ስም፣ ስልክ ወይም ብሎክ/ዶርም ይጻፉ..."
+      class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 outline-none text-sm font-medium" />
+    <div id="globalSearchResults" class="space-y-1.5 max-h-56 overflow-y-auto no-scrollbar"></div>
+  </div>
+
   <script>
     // ==================== CONFIGURATION ====================
-    const APP_CONFIG = {
-      // ⚠️ አሁን እየሰራ ያለውን የ Apps Script /exec URL እዚህ አስገባ
-      GAS_API_URL: "https://script.google.com/macros/s/AKfycbzWQgRT_R5cAxrN5EqUVqE5olt686QXnL93CAnfHleY-eLZmBui0QDfiaqedPFcP8s0/exec"
-    };
+    const GAS_API_URL = "https://script.google.com/macros/s/YOUR_DEPLOYED_SCRIPT_ID/exec";
     // =======================================================
 
-    // በTelegram Mini App ውስጥ ከተከፈተ የተማሪውን Chat ID በራሱ ያነባል (የቦት ፋይል ሳይነካ!)
-    let telegramChatId = "";
-    if (window.Telegram && window.Telegram.WebApp) {
-      const tg = window.Telegram.WebApp;
-      tg.ready();
-      tg.expand();
-      if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) {
-        telegramChatId = String(tg.initDataUnsafe.user.id);
-      }
-    }
+    const I18N = {
+      am: { appTitle: "ኖላዊ WKU App", appSubtitle: "የወልቂጤ ዩኒቨርስቲ ግቢ ጉባኤ — ሁለንተናዊ የእረኝነት መተግበሪያ", tabWeekly: "ሳምንታዊ ሪፖርት", tabUrgent: "አስቸኳይ ኬዝ", tabAcademic: "ትምህርት ድጋፍ", tabMember: "ዶርም / ምዝገባ", tabDash: "ዳሽቦርድ", connected: "ተገናኝቷል" },
+      om: { appTitle: "Appii Noolaawwii WKU", appSubtitle: "Gubbaa Mooraa Yuunivarsiitii Walqixxee", tabWeekly: "Gabaasa", tabUrgent: "Hatattamaa", tabAcademic: "Barnoota", tabMember: "Doormii", tabDash: "Daashboordii", connected: "Walqabateera" },
+      en: { appTitle: "Nolawi WKU App", appSubtitle: "Wolkite University Gibi Gubae — Pastoral Care App", tabWeekly: "Weekly Report", tabUrgent: "Urgent Case", tabAcademic: "Academic", tabMember: "Dorm / Reg", tabDash: "Dashboard", connected: "Connected" }
+    };
 
+    let currentLang = "am";
+    let selectedStudent = null;
+    let totalCountCache = 0;
     let searchTimer = null;
-    let currentResults = [];
+    let dashState = { user: null, cases: [], weeklyReports: [], academicList: [] };
+
+    function setLang(lang) {
+      currentLang = lang;
+      ["am", "om", "en"].forEach(l => {
+        document.getElementById("lang-" + l).className = l === lang
+          ? "py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-slate-950 shadow-sm transition"
+          : "py-1.5 rounded-lg text-xs font-bold text-white/85 hover:bg-white/10 transition";
+      });
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      if (totalCountCache > 0) document.getElementById("statusText").textContent = `${I18N[lang].connected} (${totalCountCache})`;
+    }
 
     function switchTab(tab) {
-      document.getElementById("successSection").classList.add("hidden");
-      const isSearch = tab === "search";
-      document.getElementById("searchSection").classList.toggle("hidden", !isSearch);
-      document.getElementById("registerSection").classList.toggle("hidden", isSearch);
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("panel-" + tab).classList.remove("hidden");
 
-      document.getElementById("tabSearch").className = isSearch
-        ? "py-3 px-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-brand-700 text-white shadow-sm transition-all"
-        : "py-3 px-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-50 transition-all";
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.getAttribute("data-tab") === tab;
+        btn.className = active
+          ? "tab-btn py-2.5 px-2 rounded-xl text-xs font-bold flex flex-col items-center gap-1 bg-brand-700 text-white shadow-sm"
+          : "tab-btn py-2.5 px-2 rounded-xl text-xs font-bold flex flex-col items-center gap-1 text-slate-600 hover:bg-slate-50";
+      });
+      document.querySelectorAll(".tab-btn-mob").forEach(btn => {
+        const active = btn.getAttribute("data-tab") === tab;
+        btn.className = active
+          ? "tab-btn-mob py-2 flex flex-col items-center gap-0.5 text-[10px] font-extrabold text-brand-700 bg-brand-50/70 border-t-2 border-brand-700"
+          : "tab-btn-mob py-2 flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-500";
+      });
 
-      document.getElementById("tabRegister").className = !isSearch
-        ? "py-3 px-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-brand-700 text-white shadow-sm transition-all"
-        : "py-3 px-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-50 transition-all";
-    }
-
-    function clearSearch() {
-      const inp = document.getElementById("searchInput");
-      inp.value = "";
-      inp.focus();
-      document.getElementById("clearSearchBtn").classList.add("hidden");
-      document.getElementById("resultsList").innerHTML = "";
-      document.getElementById("resultCount").textContent = "";
-      document.getElementById("notFoundBox").classList.add("hidden");
-      document.getElementById("searchErrorBox").classList.add("hidden");
-      document.getElementById("initialTip").classList.remove("hidden");
-    }
-
-    function updateFloorBadge(val) {
-      const n = parseInt(String(val || "").replace(/\D/g, ""), 10);
-      const badge = document.getElementById("floorBadge");
-      if (isNaN(n)) badge.textContent = "";
-      else if (n >= 200) badge.textContent = "• 2nd Floor";
-      else if (n >= 100) badge.textContent = "• 1st Floor";
-      else badge.textContent = "• Ground";
-    }
-
-    document.getElementById("updDorm").addEventListener("input", (e) => updateFloorBadge(e.target.value));
-
-    function toggleVerifyVisibility() {
-      const inp = document.getElementById("updVerify");
-      inp.type = inp.type === "password" ? "text" : "password";
-    }
-
-    // Live Search
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      clearTimeout(searchTimer);
-      const q = e.target.value.trim();
-      const clearBtn = document.getElementById("clearSearchBtn");
-      const list = document.getElementById("resultsList");
-      const skeleton = document.getElementById("loadingSkeleton");
-      const notFound = document.getElementById("notFoundBox");
-      const errBox = document.getElementById("searchErrorBox");
-      const tip = document.getElementById("initialTip");
-      const countEl = document.getElementById("resultCount");
-
-      clearBtn.classList.toggle("hidden", q.length === 0);
-      errBox.classList.add("hidden");
-
-      if (q.length < 2) {
-        list.innerHTML = "";
-        countEl.textContent = "";
-        skeleton.classList.add("hidden");
-        notFound.classList.add("hidden");
-        tip.classList.remove("hidden");
-        return;
+      if (["urgent", "academic", "member"].includes(tab)) {
+        const w = document.getElementById("sharedSearchWidget");
+        w.classList.remove("hidden");
+        document.getElementById("searchSlot-" + tab).appendChild(w);
+        renderSelectedStudent();
       }
-
-      tip.classList.add("hidden");
-      notFound.classList.add("hidden");
-      list.innerHTML = "";
-      skeleton.classList.remove("hidden");
-
-      searchTimer = setTimeout(async () => {
-        try {
-          const res = await fetch(`${APP_CONFIG.GAS_API_URL}?action=search&q=${encodeURIComponent(q)}`);
-          const data = await res.json();
-          skeleton.classList.add("hidden");
-
-          if (!data.success) throw new Error(data.error || "ከሺቱ መረጃ ማምጣት አልተቻለም።");
-
-          currentResults = data.results || [];
-          countEl.textContent = currentResults.length ? `${currentResults.length} ውጤት ተገኝቷል` : "";
-
-          if (!currentResults.length) {
-            notFound.classList.remove("hidden");
-            return;
-          }
-
-          list.innerHTML = currentResults.map((m, idx) => {
-            const initial = (m.fullName || "?").trim().charAt(0).toUpperCase();
-            const isFemale = m.gender && (m.gender.includes("ሴት") || m.gender.toLowerCase().startsWith("f"));
-            const avatarBg = isFemale ? "bg-rose-50 text-rose-700 border-rose-100" : "bg-brand-50 text-brand-700 border-brand-100";
-
-            return `
-              <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:border-brand-600/40 transition fade-in">
-                <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-start gap-3 min-w-0">
-                    <div class="w-11 h-11 rounded-xl border ${avatarBg} flex items-center justify-center font-extrabold text-base shrink-0">
-                      ${escapeHtml(initial)}
-                    </div>
-                    <div class="min-w-0">
-                      <h3 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(m.fullName)}</h3>
-                      <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(m.maskedPhone)}</p>
-                      <div class="mt-2 flex flex-wrap gap-1.5">
-                        <span class="inline-flex items-center text-[11px] font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-lg">
-                          🏢 ${escapeHtml(m.block || "-")} / ዶርም ${escapeHtml(m.dorm || "-")}
-                        </span>
-                        ${m.hasTelegram
-                          ? `<span class="text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-0.5 rounded-lg">✅ ቦት አለ</span>`
-                          : `<span class="text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/80 px-2 py-0.5 rounded-lg">⚠️ ቦት አልጀመረም</span>`
-                        }
-                      </div>
-                      ${m.spiritualFather ? `<p class="text-[11px] text-slate-400 mt-1.5">⛪ ${escapeHtml(m.spiritualFather)} ${m.familyId ? `• ${escapeHtml(m.familyId)}` : ""}</p>` : ""}
-                    </div>
-                  </div>
-                  <button onclick="openUpdate(${idx})"
-                    class="shrink-0 bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition">
-                    አስተካክል
-                  </button>
-                </div>
-              </div>
-            `;
-          }).join("");
-        } catch (err) {
-          skeleton.classList.add("hidden");
-          errBox.textContent = "ስህተት፡ " + err.message;
-          errBox.classList.remove("hidden");
-        }
-      }, 400);
-    });
-
-    function openUpdate(idx) {
-      const m = currentResults[idx];
-      if (!m) return;
-
-      document.getElementById("updRowNum").value = m.rowNum;
-      document.getElementById("selName").textContent = m.fullName;
-      document.getElementById("selMeta").textContent = `${m.maskedPhone}${m.spiritualFather ? " • ⛪ " + m.spiritualFather : ""}`;
-      document.getElementById("updBlock").value = m.block || "";
-      document.getElementById("updDorm").value = m.dorm || "";
-      updateFloorBadge(m.dorm);
-
-      const verifyInp = document.getElementById("updVerify");
-      verifyInp.value = "";
-      verifyInp.type = "password";
-
-      document.getElementById("updNewPhone").value = "";
-      document.getElementById("fixPhoneBox").classList.toggle("hidden", m.phoneValid);
-      document.getElementById("updError").classList.add("hidden");
-      document.getElementById("updateModal").classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModal() {
-      document.getElementById("updateModal").classList.add("hidden");
-      document.body.style.overflow = "";
-    }
-
-    document.getElementById("updateModal").addEventListener("click", (e) => {
-      if (e.target.id === "updateModal") closeModal();
-    });
-
-    document.getElementById("updateForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("updBtn");
-      const errBox = document.getElementById("updError");
-      btn.disabled = true;
-      btn.textContent = "ሺቱ ላይ በማስቀመጥ ላይ...";
-      errBox.classList.add("hidden");
-
-      try {
-        const res = await fetch(APP_CONFIG.GAS_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "update",
-            rowNum: document.getElementById("updRowNum").value,
-            block: document.getElementById("updBlock").value.trim(),
-            dorm: document.getElementById("updDorm").value.trim(),
-            verificationCode: document.getElementById("updVerify").value.trim(),
-            newPhone: document.getElementById("updNewPhone").value.trim(),
-            telegramChatId: telegramChatId
-          })
-        });
-        const data = await res.json();
-        if (!data.success) throw new Error(data.error || "ማስተካከል አልተቻለም።");
-
-        closeModal();
-        showSuccess(data);
-      } catch (err) {
-        errBox.textContent = err.message;
-        errBox.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "አስተካክል እና አረጋግጥ";
-      }
-    });
-
-    function showSuccess(data) {
-      document.getElementById("searchSection").classList.add("hidden");
-      document.getElementById("registerSection").classList.add("hidden");
-      document.getElementById("successSection").classList.remove("hidden");
-
-      document.getElementById("successName").textContent = data.fullName;
-      document.getElementById("successLoc").textContent = `🏢 ${data.newLocation} (${data.floor})`;
-
-      document.getElementById("botAutoLinkedBox").classList.toggle("hidden", !data.botLinkedNow);
-      document.getElementById("botLinkBox").classList.toggle("hidden", Boolean(data.hasTelegram));
+      if (tab === "dashboard") initDashboardView();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function resetAll() {
-      clearSearch();
-      switchTab("search");
+    function switchSub(sub) {
+      ["dorm", "followup", "register"].forEach(s => {
+        const active = s === sub;
+        document.getElementById("subPanel-" + s).classList.toggle("hidden", !active);
+        document.getElementById("subBtn-" + s).className = active
+          ? "py-2.5 rounded-xl text-xs font-bold bg-brand-700 text-white"
+          : "py-2.5 rounded-xl text-xs font-bold text-slate-600";
+      });
+      document.getElementById("memberSearchCard").classList.toggle("hidden", sub === "register");
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    async function postApi(payload) {
+      const res = await fetch(GAS_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
     }
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = `fixed top-20 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] px-4 py-3.5 rounded-2xl shadow-xl text-sm font-bold text-white text-center fade-in ${isError ? "bg-red-600" : "bg-emerald-600"}`;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 4000);
+    }
+
+    // ==================== STUDENT SEARCH ====================
+    document.getElementById("globalSearchInput").addEventListener("input", (e) => {
+      clearTimeout(searchTimer);
+      const q = e.target.value.trim();
+      const box = document.getElementById("globalSearchResults");
+      if (q.length < 2) { box.innerHTML = ""; return; }
+      box.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">በመፈለግ ላይ...</p>`;
+      searchTimer = setTimeout(async () => {
+        try {
+          const res = await fetch(`${GAS_API_URL}?action=search&q=${encodeURIComponent(q)}`);
+          const data = await res.json();
+          if (!data.success) throw new Error(data.error);
+          if (!data.results.length) {
+            box.innerHTML = `<p class="text-xs text-amber-700 bg-amber-50 p-2.5 rounded-xl text-center">ተማሪ አልተገኘም።</p>`;
+            return;
+          }
+          window._lastSearch = data.results;
+          box.innerHTML = data.results.map((m, i) => `
+            <button type="button" onclick="selectStudent(${i})" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-brand-600 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-bold text-slate-900 text-sm truncate">${escapeHtml(m.fullName)}</p>
+                <p class="text-[11px] text-slate-500">${escapeHtml(m.maskedPhone)} • 🏢 ${escapeHtml(m.block || "-")} / ${escapeHtml(m.dorm || "-")}</p>
+              </div>
+              <span class="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg">ምረጥ</span>
+            </button>
+          `).join("");
+        } catch (err) {
+          box.innerHTML = `<p class="text-xs text-red-600 p-2">${escapeHtml(err.message)}</p>`;
+        }
+      }, 380);
+    });
+
+    function selectStudent(idx) {
+      selectedStudent = window._lastSearch[idx];
+      document.getElementById("globalSearchResults").innerHTML = "";
+      document.getElementById("globalSearchInput").value = "";
+      renderSelectedStudent();
+      document.getElementById("updBlock").value = selectedStudent.block || "";
+      document.getElementById("updDorm").value = selectedStudent.dorm || "";
+      document.getElementById("fixPhoneBox").classList.toggle("hidden", selectedStudent.phoneValid);
+    }
+
+    function clearSelectedStudent() { selectedStudent = null; renderSelectedStudent(); }
+
+    function renderSelectedStudent() {
+      ["urgent", "academic", "member"].forEach(tab => {
+        const card = document.getElementById("selectedCard-" + tab);
+        if (!selectedStudent) { card.classList.add("hidden"); card.innerHTML = ""; return; }
+        card.classList.remove("hidden");
+        card.innerHTML = `
+          <div class="text-xs">
+            <p class="font-extrabold text-emerald-950 text-sm">✅ ${escapeHtml(selectedStudent.fullName)}</p>
+            <p class="text-emerald-800">🏢 ${escapeHtml(selectedStudent.block || "-")} / ዶርም ${escapeHtml(selectedStudent.dorm || "-")} • ${escapeHtml(selectedStudent.maskedPhone)}</p>
+          </div>
+          <button type="button" onclick="clearSelectedStudent()" class="text-xs font-bold text-emerald-800 px-2">✕</button>
+        `;
+      });
+    }
+
+    // ==================== PUBLIC FORMS ====================
+    document.getElementById("weeklyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("wkBtn"); btn.disabled = true;
+      try {
+        const data = await postApi({
+          action: "weeklyReport",
+          block: document.getElementById("wkBlock").value,
+          floor: document.getElementById("wkFloor").value,
+          dorm: document.getElementById("wkDorm").value.trim(),
+          weekLabel: document.getElementById("wkWeek").value,
+          fellowshipHeld: document.querySelector('input[name="wkHeld"]:checked').value,
+          attendeesCount: document.getElementById("wkAttendees").value,
+          hasCase: document.getElementById("wkHasCase").checked,
+          reporterName: document.getElementById("wkReporter").value.trim(),
+          notes: document.getElementById("wkNotes").value.trim()
+        });
+        if (!data.success) throw new Error(data.error);
+        document.getElementById("weeklyForm").reset();
+        showToast(`✅ ሪፖርቱ ተመዝግቧል (${data.statusBadge})`);
+      } catch (err) { showToast("❌ " + err.message, true); } finally { btn.disabled = false; }
+    });
+
+    document.getElementById("urgentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedStudent) return showToast("⚠️ መጀመሪያ ተማሪውን ይምረጡ።", true);
+      const btn = document.getElementById("urgBtn"); btn.disabled = true;
+      try {
+        const data = await postApi({
+          action: "urgentCase",
+          rowNum: selectedStudent.rowNum,
+          studentName: selectedStudent.fullName,
+          studentLoc: `${selectedStudent.block || "-"} / ዶርም ${selectedStudent.dorm || "-"}`,
+          department: selectedStudent.department,
+          reporterName: document.getElementById("urgReporter").value.trim(),
+          caseType: document.getElementById("urgType").value,
+          urgency: document.getElementById("urgLevel").value,
+          details: document.getElementById("urgDetails").value.trim()
+        });
+        if (!data.success) throw new Error(data.error);
+        document.getElementById("urgentForm").reset(); clearSelectedStudent();
+        showToast(`🔒 ኬዙ (${data.caseId}) ለማጣሪያ በሚስጥር ተልኳል!`);
+      } catch (err) { showToast("❌ " + err.message, true); } finally { btn.disabled = false; }
+    });
+
+    document.getElementById("academicForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedStudent) return showToast("⚠️ መጀመሪያ ተማሪውን ይምረጡ።", true);
+      const btn = document.getElementById("acadBtn"); btn.disabled = true;
+      try {
+        const data = await postApi({
+          action: "academicSupport",
+          rowNum: selectedStudent.rowNum,
+          studentName: selectedStudent.fullName,
+          studentLoc: `${selectedStudent.block || "-"} / ዶርም ${selectedStudent.dorm || "-"}`,
+          department: selectedStudent.department,
+          supportType: document.getElementById("acadType").value,
+          subject: document.getElementById("acadSubject").value.trim(),
+          details: document.getElementById("acadDetails").value.trim()
+        });
+        if (!data.success) throw new Error(data.error);
+        document.getElementById("academicForm").reset(); clearSelectedStudent();
+        showToast("📚 የትምህርት ድጋፍ ጥያቄ ተመዝግቧል!");
+      } catch (err) { showToast("❌ " + err.message, true); } finally { btn.disabled = false; }
+    });
+
+    document.getElementById("dormForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedStudent) return showToast("⚠️ መጀመሪያ አባሉን ይምረጡ።", true);
+      const btn = document.getElementById("dormBtn"); btn.disabled = true;
+      try {
+        const data = await postApi({
+          action: "updateDorm",
+          rowNum: selectedStudent.rowNum,
+          block: document.getElementById("updBlock").value.trim(),
+          dorm: document.getElementById("updDorm").value.trim(),
+          verificationCode: document.getElementById("updVerify").value.trim(),
+          newPhone: document.getElementById("updNewPhone").value.trim()
+        });
+        if (!data.success) throw new Error(data.error);
+        document.getElementById("dormForm").reset(); clearSelectedStudent();
+        showToast(`✅ ${data.fullName} — ${data.newLocation} ተዘምኗል!`);
+      } catch (err) { showToast("❌ " + err.message, true); } finally { btn.disabled = false; }
+    });
+
+    document.getElementById("followupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedStudent) return showToast("⚠️ መጀመሪያ አባሉን ይምረጡ።", true);
+      const btn = document.getElementById("flwBtn"); btn.disabled = true;
+      try {
+        const data = await postApi({
+          action: "followup",
+          rowNum: selectedStudent.rowNum,
+          studentName: selectedStudent.fullName,
+          studentLoc: `${selectedStudent.block || "-"} / ዶርም ${selectedStudent.dorm || "-"}`,
+          pin: document.getElementById("flwPin").value.trim(),
+          leaderName: document.getElementById("flwLeader").value.trim(),
+          status: document.getElementById("flwStatus").value,
+          notes: document.getElementById("flwNotes").value.trim()
+        });
+        if (!data.success) throw new Error(data.error);
+        document.getElementById("followupForm").reset(); clearSelectedStudent();
+        showToast("🛡️ ክትትሉ ተመዝግቧል!");
+      } catch (err) { showToast("❌ " + err.message, true); } finally { btn.disabled = false; }
+    });
+
+    // ==================== SECURE ROLE-BASED DASHBOARD ====================
+    function getSessionToken() { return sessionStorage.getItem("nolawi_session_token") || ""; }
+
+    function initDashboardView() {
+      const token = getSessionToken();
+      if (!token) {
+        document.getElementById("dashLoginView").classList.remove("hidden");
+        document.getElementById("dashAppView").classList.add("hidden");
+      } else {
+        refreshDashboard();
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true; btn.textContent = "በማረጋገጥ ላይ...";
+      try {
+        const data = await postApi({
+          action: "login",
+          username: document.getElementById("loginUser").value.trim(),
+          password: document.getElementById("loginPass").value
+        });
+        if (!data.success) throw new Error(data.error);
+        sessionStorage.setItem("nolawi_session_token", data.token);
+        document.getElementById("loginForm").reset();
+        showToast(`✅ እንኳን ደህና መጡ ${data.user.displayName}`);
+        refreshDashboard();
+      } catch (err) {
+        showToast("🔒 " + err.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = "🔓 ግባ";
+      }
+    });
+
+    async function logoutDash() {
+      const token = getSessionToken();
+      sessionStorage.removeItem("nolawi_session_token");
+      if (token) postApi({ action: "logout", token: token }).catch(() => {});
+      initDashboardView();
+      showToast("🔒 በደህንነት ወጥተዋል።");
+    }
+
+    async function refreshDashboard() {
+      const token = getSessionToken();
+      if (!token) return initDashboardView();
+
+      try {
+        const data = await postApi({ action: "getDashboard", token: token });
+        if (!data.success) {
+          if (data.authError) {
+            sessionStorage.removeItem("nolawi_session_token");
+            initDashboardView();
+          }
+          throw new Error(data.error);
+        }
+
+        dashState = data;
+        document.getElementById("dashLoginView").classList.add("hidden");
+        document.getElementById("dashAppView").classList.remove("hidden");
+
+        const roleMap = {
+          ADMIN: "👑 ዋና አስተዳዳሪ (አባላት ጉዳይ)",
+          COUNSELING: "🧠 የምክክር ክፍል — የተጣሩ ጉዳዮች ብቻ",
+          APOLOGETICS: "✝️ የእቅበተ እምነት ክፍል — የተጣሩ ጉዳዮች ብቻ"
+        };
+        document.getElementById("dashRoleBadge").textContent = roleMap[data.user.role] || data.user.role;
+        document.getElementById("dashUserTitle").textContent = data.user.displayName;
+
+        document.getElementById("kpiVal1").textContent = data.stats.openCases;
+        document.getElementById("kpiVal2").textContent = data.user.role === "ADMIN" ? data.stats.pendingTriage : data.stats.totalCases;
+        document.getElementById("kpiLbl2").textContent = data.user.role === "ADMIN" ? "በማጣሪያ ላይ" : "ጠቅላላ የተመሩ";
+        document.getElementById("kpiVal3").textContent = data.stats.resolvedCases;
+
+        document.getElementById("adminSubTabs").classList.toggle("hidden", data.user.role !== "ADMIN");
+        renderDashboardCases();
+        if (data.user.role === "ADMIN") {
+          renderWeeklyReports();
+          renderAcademicList();
+        }
+      } catch (err) {
+        showToast("❌ " + err.message, true);
+      }
+    }
+
+    function switchDashSub(sub) {
+      ["cases", "weekly", "academic"].forEach(s => {
+        const active = s === sub;
+        document.getElementById("dSub-" + s).className = active
+          ? "py-2 rounded-xl text-xs font-bold bg-brand-700 text-white"
+          : "py-2 rounded-xl text-xs font-bold text-slate-600";
+      });
+      document.getElementById("dashCasesContainer").classList.toggle("hidden", sub !== "cases");
+      document.getElementById("dashWeeklyContainer").classList.toggle("hidden", sub !== "weekly");
+      document.getElementById("dashAcademicContainer").classList.toggle("hidden", sub !== "academic");
+    }
+
+    function renderDashboardCases() {
+      const box = document.getElementById("dashCasesContainer");
+      const isAdmin = dashState.user.role === "ADMIN";
+      if (!dashState.cases.length) {
+        box.innerHTML = `<div class="bg-white p-8 rounded-3xl border border-slate-200 text-center text-sm text-slate-500">ምንም ጉዳይ አልተገኘም።</div>`;
+        return;
+      }
+
+      const deptLabels = { COUNSELING: "🧠 ምክክር ክፍል", APOLOGETICS: "✝️ እቅበተ እምነት", INTERNAL: "🛡️ አባላት ጉዳይ ብቻ", UNASSIGNED: "⏳ አልተመደበም" };
+
+      box.innerHTML = dashState.cases.map((c, idx) => `
+        <div class="bg-white p-4 sm:p-5 rounded-3xl border ${c.status.includes("ተፈቷል") ? "border-emerald-200 bg-emerald-50/20" : "border-slate-200"} shadow-sm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-extrabold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">${escapeHtml(c.caseId)}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${c.urgency.includes("🔴") ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-800"}">${escapeHtml(c.urgency)}</span>
+            </div>
+            <span class="text-xs font-bold text-brand-700">${escapeHtml(c.status)}</span>
+          </div>
+
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-sm">${escapeHtml(c.studentName)} <span class="text-xs font-medium text-slate-500">• ${escapeHtml(c.studentLoc)}</span></h3>
+            <p class="text-xs text-slate-500 mt-0.5">📞 ${escapeHtml(c.phone)} • ${escapeHtml(c.caseType)} • 🕒 ${escapeHtml(c.createdAt)}</p>
+          </div>
+
+          ${isAdmin ? `
+            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/70 text-xs space-y-1">
+              <p class="font-bold text-slate-700">ጥሬ ሪፖርት (ላኪ: ${escapeHtml(c.reporterName)})፦</p>
+              <p class="text-slate-600">${escapeHtml(c.rawDetails)}</p>
+            </div>
+          ` : ""}
+
+          ${c.filteredSummary ? `
+            <div class="bg-brand-50/70 p-3 rounded-2xl border border-brand-100 text-xs space-y-1">
+              <p class="font-bold text-brand-900">✅ የተጣራ መረጃ (${deptLabels[c.routedDept] || c.routedDept})፦</p>
+              <p class="text-brand-950">${escapeHtml(c.filteredSummary)}</p>
+            </div>
+          ` : ""}
+
+          ${c.deptNotes ? `
+            <div class="bg-emerald-50/60 p-3 rounded-2xl border border-emerald-100 text-xs whitespace-pre-wrap text-emerald-950">
+              <p class="font-bold mb-0.5">📝 የክፍሉ ማስታወሻ፦</p>${escapeHtml(c.deptNotes)}
+            </div>
+          ` : ""}
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${isAdmin ? `
+              <button onclick="openTriageModal(${idx})" class="bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                🎯 አጣርተህ ለክፍል አስተላልፍ
+              </button>
+            ` : `
+              <button onclick="openDeptUpdateModal(${idx})" class="bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                ✏️ ሁኔታ አዘምን / ማስታወሻ ጨምር
+              </button>
+            `}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderWeeklyReports() {
+      const box = document.getElementById("dashWeeklyContainer");
+      if (!dashState.weeklyReports.length) {
+        box.innerHTML = `<div class="bg-white p-6 rounded-3xl text-center text-sm text-slate-500">ምንም ሳምንታዊ ሪፖርት የለም።</div>`;
+        return;
+      }
+      box.innerHTML = dashState.weeklyReports.map(w => `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex items-start justify-between gap-3">
+          <div class="text-xs space-y-0.5">
+            <p class="font-extrabold text-slate-900 text-sm">${escapeHtml(w.block)} (${escapeHtml(w.floor)} / ዶርም ${escapeHtml(w.dorm)})</p>
+            <p class="text-slate-500">${escapeHtml(w.week)} • ተሳታፊ: ${escapeHtml(w.attendees)} • ላኪ: ${escapeHtml(w.reporter)}</p>
+            ${w.notes ? `<p class="text-slate-600 pt-1">📝 ${escapeHtml(w.notes)}</p>` : ""}
+          </div>
+          <span class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-xl bg-slate-100">${escapeHtml(w.status)}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderAcademicList() {
+      const box = document.getElementById("dashAcademicContainer");
+      if (!dashState.academicList.length) {
+        box.innerHTML = `<div class="bg-white p-6 rounded-3xl text-center text-sm text-slate-500">ምንም የትምህርት ድጋፍ ጥያቄ የለም።</div>`;
+        return;
+      }
+      box.innerHTML = dashState.academicList.map(a => `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 text-xs space-y-1">
+          <p class="font-extrabold text-slate-900 text-sm">${escapeHtml(a.studentName)} <span class="font-normal text-slate-500">• ${escapeHtml(a.studentLoc)}</span></p>
+          <p class="font-bold text-brand-700">${escapeHtml(a.supportType)} — ${escapeHtml(a.subject)}</p>
+          ${a.details ? `<p class="text-slate-600">${escapeHtml(a.details)}</p>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function openTriageModal(idx) {
+      const c = dashState.cases[idx];
+      document.getElementById("modalCaseId").textContent = c.caseId;
+      document.getElementById("modalTitle").textContent = `${c.studentName} — ማጣሪያ እና ማስተላለፊያ`;
+      document.getElementById("trRowNum").value = c.rowNum;
+      document.getElementById("trRawDetails").textContent = c.rawDetails;
+      document.getElementById("trDept").value = c.routedDept !== "UNASSIGNED" ? c.routedDept : "COUNSELING";
+      document.getElementById("trSummary").value = c.filteredSummary || "";
+      document.getElementById("trSharePhone").checked = Boolean(c.sharePhone);
+      document.getElementById("trStatus").value = c.status === "⏳ በማጣሪያ ላይ" ? "📤 ተላልፏል" : c.status;
+
+      document.getElementById("triageForm").classList.remove("hidden");
+      document.getElementById("deptUpdateForm").classList.add("hidden");
+      document.getElementById("caseModal").classList.remove("hidden");
+    }
+
+    function openDeptUpdateModal(idx) {
+      const c = dashState.cases[idx];
+      document.getElementById("modalCaseId").textContent = c.caseId;
+      document.getElementById("modalTitle").textContent = `${c.studentName} — የክትትል ሁኔታ`;
+      document.getElementById("duRowNum").value = c.rowNum;
+      document.getElementById("duStatus").value = c.status.includes("ተፈቷል") ? "✅ ተፈቷል" : "🔄 በሂደት ላይ";
+      document.getElementById("duNotes").value = "";
+
+      document.getElementById("triageForm").classList.add("hidden");
+      document.getElementById("deptUpdateForm").classList.remove("hidden");
+      document.getElementById("caseModal").classList.remove("hidden");
+    }
+
+    function closeCaseModal() { document.getElementById("caseModal").classList.add("hidden"); }
+
+    document.getElementById("triageForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("trSubmitBtn"); btn.disabled = true;
+      try {
+        const data = await postApi({
+          action: "triageCase",
+          token: getSessionToken(),
+          rowNum: document.getElementById("trRowNum").value,
+          routedDept: document.getElementById("trDept").value,
+          filteredSummary: document.getElementById("trSummary").value.trim(),
+          sharePhone: document.getElementById("trSharePhone").checked,
+          status: document.getElementById("trStatus").value
+        });
+        if (!data.success) throw new Error(data.error);
+        closeCaseModal();
+        showToast("✅ የተጣራው መረጃ ለክፍሉ ተላልፏል!");
+        refreshDashboard();
+      } catch (err) { showToast("❌ " + err.message, true); } finally { btn.disabled = false; }
+    });
+
+    document.getElementById("deptUpdateForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("duSubmitBtn"); btn.disabled = true;
+      try {
+        const data = await postApi({
+          action: "updateCaseStatus",
+          token: getSessionToken(),
+          rowNum: document.getElementById("duRowNum").value,
+          status: document.getElementById("duStatus").value,
+          deptNotes: document.getElementById("duNotes").value.trim()
+        });
+        if (!data.success) throw new Error(data.error);
+        closeCaseModal();
+        showToast("✅ የጉዳዩ ሁኔታ ተዘምኗል!");
+        refreshDashboard();
+      } catch (err) { showToast("❌ " + err.message, true); } finally { btn.disabled = false; }
+    });
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    // INIT
+    switchTab("weekly");
+    fetch(`${GAS_API_URL}?action=init`).then(r => r.json()).then(d => {
+      if (d.success) {
+        totalCountCache = d.totalStudents;
+        document.getElementById("statusText").textContent = `${I18N[currentLang].connected} (${totalCountCache})`;
+      }
+    }).catch(() => { document.getElementById("statusText").textContent = "Offline"; });
   </script>
 </body>
 </html>
