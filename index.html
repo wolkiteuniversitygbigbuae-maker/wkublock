@@ -2,305 +2,515 @@
 <html lang="am">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WKU ግቢ ጉባኤ — የብሎክ እና ዶርም ማስተካከያ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WKU ግቢ ጉባኤ — የአባላት ፖርታል</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Noto Sans Ethiopic"', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: { 50: '#eef7f6', 100: '#d4ece9', 600: '#135d5c', 700: '#0f4949', 800: '#0b3838', 900: '#072727' },
+            gold: { 100: '#fef6e0', 500: '#d49b27', 600: '#b88218' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #f4f6f5; -webkit-tap-highlight-color: transparent; }
+    .hero-bg {
+      background: radial-gradient(circle at top right, #197472 0%, #0d4444 48%, #072828 100%);
+    }
+    .sheet-enter { animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen pb-12">
+<body class="text-slate-800 min-h-screen antialiased pb-14">
 
-  <header class="bg-indigo-700 text-white shadow-md">
-    <div class="max-w-xl mx-auto px-4 py-5">
-      <h1 class="text-xl font-bold">🏛️ WKU ግቢ ጉባኤ — የዶርም ማስተካከያ</h1>
-      <p class="text-indigo-100 text-sm mt-1">ስምዎን ፈልገው ብሎክ/ዶርም ያስተካክሉ፣ አዲስ ይመዝገቡ እና ቦቱን ያገናኙ</p>
+  <!-- HERO HEADER -->
+  <header class="hero-bg text-white pt-7 pb-14 px-4 rounded-b-[2rem] shadow-lg relative overflow-hidden">
+    <div class="max-w-lg mx-auto relative z-10">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/15 text-gold-100 text-[11px] font-semibold px-3 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
+          የወልቂጤ ዩኒቨርስቲ ግቢ ጉባኤ
+        </span>
+        <a href="https://t.me/WKUGG_19_Bot" target="_blank"
+          class="text-xs bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1 rounded-full font-medium transition">
+          ✈️ ቦት
+        </a>
+      </div>
+      <h1 class="text-2xl font-extrabold mt-4 tracking-tight leading-snug">የአባላት ዶርም እና ምዝገባ ፖርታል</h1>
+      <p class="text-brand-100/90 text-xs sm:text-sm mt-1.5 leading-relaxed">
+        ብሎክ እና ዶርምዎን በሰከንዶች ያስተካክሉ፣ አዲስ ከሆኑ ይመዝገቡ፣ እንዲሁም ከቴሌግራም ቦቱ ጋር ይገናኙ።
+      </p>
     </div>
   </header>
 
-  <main class="max-w-xl mx-auto px-4 mt-6 space-y-6">
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-lg mx-auto px-4 -mt-8 relative z-20 space-y-5">
 
-    <!-- Tabs -->
-    <div class="grid grid-cols-2 bg-slate-200 p-1 rounded-xl">
-      <button id="tabSearch" onclick="switchTab('search')" class="py-2.5 text-sm font-semibold rounded-lg bg-white text-indigo-700 shadow-sm transition">
-        🔍 ፈልግ እና አስተካክል
+    <!-- SEGMENTED NAVIGATION -->
+    <div class="bg-white p-1.5 rounded-2xl shadow-md border border-slate-200/80 grid grid-cols-2 gap-1.5">
+      <button id="tabSearch" onclick="switchTab('search')"
+        class="py-3 px-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-brand-700 text-white shadow-sm transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        ዶርም አስተካክል
       </button>
-      <button id="tabRegister" onclick="switchTab('register')" class="py-2.5 text-sm font-semibold rounded-lg text-slate-600 transition">
-        ➕ አዲስ ምዝገባ
+      <button id="tabRegister" onclick="switchTab('register')"
+        class="py-3 px-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-50 transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+        አዲስ ምዝገባ
       </button>
     </div>
 
-    <!-- 1. SEARCH SECTION -->
-    <section id="searchSection" class="space-y-4">
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-        <label class="block text-sm font-medium text-slate-700 mb-2">ሙሉ ስምዎን ወይም ስልክ ቁጥርዎን ያስገቡ</label>
-        <input id="searchInput" type="text" placeholder="ምሳሌ፡ ሀይማኖት ወይም 0965..."
-          class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-base" />
-        <p class="text-xs text-slate-500 mt-2">ቢያንስ 2 ፊደል ወይም 3 ቁጥር ይጻፉ።</p>
+    <!-- ==================== TAB 1: SEARCH & UPDATE ==================== -->
+    <section id="searchSection" class="space-y-4 fade-in">
+
+      <!-- Search Card -->
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+        <label for="searchInput" class="block text-xs font-bold text-slate-600 mb-2">
+          ሙሉ ስምዎን (በአማርኛ/English) ወይም ስልክ ቁጥርዎን ይጻፉ
+        </label>
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          </span>
+          <input id="searchInput" type="text" autocomplete="off"
+            placeholder="ምሳሌ፡ ሀይማኖት፣ Abebe ወይም 0911..."
+            class="w-full pl-11 pr-10 py-3.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 outline-none text-sm font-medium transition" />
+          <button id="clearSearchBtn" onclick="clearSearch()" type="button"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200 text-slate-600 hover:bg-slate-300 flex items-center justify-center text-xs font-bold">
+            ✕
+          </button>
+        </div>
+        <div class="flex items-center justify-between mt-2.5 text-[11px] text-slate-500">
+          <span>ቢያንስ 2 ፊደል ወይም 3 ቁጥር ይጻፉ</span>
+          <span id="resultCount" class="font-semibold text-brand-700"></span>
+        </div>
       </div>
 
-      <div id="resultsList" class="space-y-2.5"></div>
-
-      <div id="notFoundBox" class="hidden bg-amber-50 border border-amber-200 p-4 rounded-2xl text-center">
-        <p class="text-sm text-amber-900 mb-3">ስምዎ በዋናው ዝርዝር (Master_Students) ውስጥ አልተገኘም?</p>
-        <button onclick="switchTab('register')" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-xl text-sm font-medium">
-          እዚህ ተጭነው አዲስ ይመዝገቡ
-        </button>
-      </div>
-    </section>
-
-    <!-- 2. UPDATE SECTION -->
-    <section id="updateSection" class="hidden bg-white p-5 rounded-2xl shadow-md border border-indigo-100 space-y-4">
-      <div class="flex justify-between items-start border-b pb-3">
-        <div>
-          <span class="text-xs font-semibold text-indigo-600">የዶርም ማስተካከያ</span>
-          <h2 id="selName" class="text-lg font-bold text-slate-900"></h2>
-          <p id="selMeta" class="text-xs text-slate-500 mt-0.5"></p>
+      <!-- Loading Skeleton -->
+      <div id="loadingSkeleton" class="hidden space-y-2.5">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/70 animate-pulse flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-slate-200 shrink-0"></div>
+          <div class="flex-1 space-y-2">
+            <div class="h-3.5 bg-slate-200 rounded w-1/2"></div>
+            <div class="h-2.5 bg-slate-100 rounded w-3/4"></div>
+          </div>
         </div>
-        <button onclick="cancelUpdate()" class="text-sm text-slate-400 hover:text-slate-600">✕ ዝጋ</button>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/70 animate-pulse flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-slate-200 shrink-0"></div>
+          <div class="flex-1 space-y-2">
+            <div class="h-3.5 bg-slate-200 rounded w-2/5"></div>
+            <div class="h-2.5 bg-slate-100 rounded w-2/3"></div>
+          </div>
+        </div>
       </div>
 
-      <form id="updateForm" class="space-y-4">
-        <input type="hidden" id="updRowNum" />
+      <!-- Error Banner -->
+      <div id="searchErrorBox" class="hidden bg-red-50 border border-red-200 text-red-700 p-4 rounded-2xl text-xs font-medium leading-relaxed"></div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">አዲስ ብሎክ</label>
-            <input id="updBlock" type="text" required placeholder="ምሳሌ: B-230"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">
-              አዲስ ዶርም <span id="floorBadge" class="text-indigo-600 font-semibold"></span>
-            </label>
-            <input id="updDorm" type="text" required placeholder="ምሳሌ: 102"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
-          </div>
-        </div>
+      <!-- Search Results -->
+      <div id="resultsList" class="space-y-3"></div>
 
-        <!-- የተሳሳተ ስልክ ላላቸው ብቻ የሚታይ -->
-        <div id="fixPhoneBox" class="hidden bg-amber-50 p-3 rounded-xl border border-amber-200">
-          <label class="block text-xs font-semibold text-amber-900 mb-1">
-            ⚠️ ሺቱ ላይ ያለው ስልክዎ ጎደሎ ነው — ትክክለኛ ባለ 10 ዲጂት ስልክ ያስገቡ (አማራጭ)
-          </label>
-          <input id="updNewPhone" type="tel" placeholder="09xxxxxxxx"
-            class="w-full px-3 py-2 rounded-lg border border-amber-300 text-sm bg-white" />
-        </div>
-
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <label class="block text-xs font-semibold text-slate-700 mb-1">
-            ማረጋገጫ (የስልክዎ የመጨረሻ 4 ቁጥሮች ወይም የአስተባባሪ PIN)
-          </label>
-          <input id="updVerify" type="password" inputmode="numeric" maxlength="4" required placeholder="****"
-            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-center tracking-widest text-lg font-bold bg-white" />
-        </div>
-
-        <p id="updError" class="hidden text-sm text-red-600 bg-red-50 p-2.5 rounded-lg"></p>
-
-        <button type="submit" id="updBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold transition">
-          አስተካክል እና አረጋግጥ
-        </button>
-      </form>
-    </section>
-
-    <!-- 3. NEW REGISTRATION SECTION -->
-    <section id="registerSection" class="hidden bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-      <h2 class="text-lg font-bold text-slate-900 mb-4">አዲስ አባል ምዝገባ</h2>
-      <form id="registerForm" class="space-y-4">
-        <div>
-          <label class="block text-xs font-medium text-slate-700 mb-1">ሙሉ ስም</label>
-          <input id="regName" type="text" required placeholder="ሙሉ ስም ከነአባት"
-            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">ጾታ</label>
-            <select id="regGender" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="ሴት">ሴት</option>
-              <option value="ወንድ">ወንድ</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">ስልክ ቁጥር (10 ዲጂት)</label>
-            <input id="regPhone" type="tel" required placeholder="09xxxxxxxx"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">ዲፓርትመንት</label>
-            <input id="regDept" type="text" required placeholder="ምሳሌ: Freshman / Civil Eng"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">ባች / ዓመት</label>
-            <select id="regBatch" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="1ኛ / 1st Year">1ኛ / 1st Year</option>
-              <option value="2ኛ / 2nd Year">2ኛ / 2nd Year</option>
-              <option value="3ኛ / 3rd Year">3ኛ / 3rd Year</option>
-              <option value="4ኛ / 4th Year">4ኛ / 4th Year</option>
-              <option value="GC / ተመራቂ">GC / ተመራቂ</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">ብሎክ</label>
-            <input id="regBlock" type="text" required placeholder="ምሳሌ: B-230"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">ዶርም ቁጥር</label>
-            <input id="regDorm" type="text" required placeholder="ምሳሌ: 102"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          </div>
-        </div>
-
-        <p id="regError" class="hidden text-sm text-red-600 bg-red-50 p-2.5 rounded-lg"></p>
-
-        <button type="submit" id="regBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold transition">
-          መዝግብ
-        </button>
-      </form>
-    </section>
-
-    <!-- 4. SUCCESS & DEEP LINK -->
-    <section id="successSection" class="hidden bg-white p-6 rounded-2xl shadow-md border border-emerald-200 text-center space-y-4">
-      <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl">✓</div>
-      <h2 class="text-xl font-bold text-slate-900">በተሳካ ሁኔታ ተዘምኗል!</h2>
-      <p id="successMsg" class="text-sm text-slate-600"></p>
-
-      <div id="botLinkBox" class="hidden bg-sky-50 border border-sky-200 p-4 rounded-xl space-y-3">
-        <p class="text-sm font-medium text-sky-900">
-          የቴሌግራም ቦቱን ገና አላስጀመሩም። መረጃዎች እንዲደርስዎ ከታች ያለውን ቁልፍ ነክተው <strong>Start</strong> ይበሉ፦
+      <!-- Empty / Not Found Prompt -->
+      <div id="notFoundBox" class="hidden bg-white border border-amber-200 p-5 rounded-2xl text-center shadow-sm fade-in">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-3">🔎</div>
+        <h3 class="font-bold text-slate-900 text-sm">ስምዎ በዝርዝሩ ውስጥ አልተገኘም</h3>
+        <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">
+          በእንግሊዝኛ ወይም በአማርኛ ቀይረው ይሞክሩ፤ ካልተመዘገቡ ግን አዲስ የምዝገባ ፎርሙን ይሙሉ።
         </p>
-        <a id="botDeepLink" href="#" target="_blank"
-          class="inline-block w-full bg-sky-600 hover:bg-sky-700 text-white py-3 px-4 rounded-xl font-bold shadow-sm transition">
-          ✈️ ቦቱን አሁን ያገናኙ (@WKUGG_19_Bot)
+        <button onclick="switchTab('register')"
+          class="w-full bg-brand-700 hover:bg-brand-800 text-white py-3 px-4 rounded-xl text-sm font-bold shadow-sm transition">
+          ወደ አዲስ ምዝገባ ፎርም ሂድ →
+        </button>
+      </div>
+
+      <!-- Initial Helpful Tip -->
+      <div id="initialTip" class="bg-brand-50/70 border border-brand-100 rounded-2xl p-4 flex gap-3 items-start">
+        <div class="w-9 h-9 rounded-xl bg-white text-brand-700 shadow-sm flex items-center justify-center shrink-0 text-base">💡</div>
+        <div class="text-xs text-brand-900/85 space-y-1 leading-relaxed">
+          <p class="font-bold text-brand-900">ፈጣን መመሪያ</p>
+          <p>1. ስምዎን ወይም ስልክዎን ፈልገው <strong>«አስተካክል»</strong> ይበሉ።</p>
+          <p>2. አዲሱን ብሎክ/ዶርም እና የስልክዎን የመጨረሻ 4 ቁጥር ያስገቡ (አስተባባሪዎች PIN ይጠቀሙ)።</p>
+          <p>3. ቦቱን ካልጀመሩ መጨረሻ ላይ የሚመጣውን <strong>Start</strong> ቁልፍ ይንኩ።</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: OFFICIAL REGISTRATION FORMS ==================== -->
+    <section id="registerSection" class="hidden space-y-4 fade-in">
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 space-y-4">
+        <div>
+          <span class="text-[11px] font-bold text-gold-600 bg-gold-100 px-2.5 py-1 rounded-full">ኦፊሴላዊ ምዝገባ</span>
+          <h2 class="text-lg font-extrabold text-slate-900 mt-2">አዲስ አባል ምዝገባ ፎርሞች</h2>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+            ገና ያልተመዘገቡ ተማሪዎች ከታች ባሉት ኦፊሴላዊ የGoogle ፎርሞች ሲመዘገቡ በራሱ ንስሐ አባት እና ቤተሰብ (Family ID) ይመደብላቸዋል።
+          </p>
+        </div>
+
+        <!-- Form Card 1 -->
+        <a id="regFormLink1" href="#" target="_blank" rel="noopener noreferrer"
+          class="group block p-4 rounded-2xl border-2 border-brand-100 hover:border-brand-600 bg-brand-50/40 hover:bg-brand-50 transition-all">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-brand-700 text-white flex items-center justify-center shrink-0 font-bold text-lg shadow-sm">
+                1
+              </div>
+              <div>
+                <h3 id="regFormTitle1" class="font-bold text-slate-900 text-sm group-hover:text-brand-700">የአባላት ምዝገባ ፎርም (1)</h3>
+                <p id="regFormDesc1" class="text-xs text-slate-500 mt-0.5">ሙሉ መረጃ እና ዶርም መመዝገቢያ</p>
+              </div>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-brand-700 group-hover:translate-x-0.5 transition">→</span>
+          </div>
+        </a>
+
+        <!-- Form Card 2 -->
+        <a id="regFormLink2" href="#" target="_blank" rel="noopener noreferrer"
+          class="group block p-4 rounded-2xl border-2 border-slate-200/90 hover:border-gold-500 bg-slate-50/60 hover:bg-gold-100/30 transition-all">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-gold-500 text-white flex items-center justify-center shrink-0 font-bold text-lg shadow-sm">
+                2
+              </div>
+              <div>
+                <h3 id="regFormTitle2" class="font-bold text-slate-900 text-sm group-hover:text-gold-600">የአባላት ምዝገባ ፎርም (2)</h3>
+                <p id="regFormDesc2" class="text-xs text-slate-500 mt-0.5">ተጨማሪ / የአዲስ ተማሪዎች መመዝገቢያ</p>
+              </div>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-gold-600 group-hover:translate-x-0.5 transition">→</span>
+          </div>
         </a>
       </div>
 
-      <button onclick="resetAll()" class="text-sm text-indigo-600 font-semibold hover:underline pt-2">
-        ← ሌላ ተማሪ አስተካክል
+      <!-- Bot Direct Start Card -->
+      <div class="bg-sky-50 border border-sky-200/80 p-4 rounded-2xl flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-bold text-sky-950 text-sm">✈️ ቦቱን ቀድመው ያስጀምሩ</h3>
+          <p class="text-xs text-sky-800/80 mt-0.5">ከተመዘገቡ በኋላ መረጃዎች እንዲደርስዎ @WKUGG_19_Bot ይቀላቀሉ።</p>
+        </div>
+        <a href="https://t.me/WKUGG_19_Bot" target="_blank"
+          class="shrink-0 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm transition">
+          ክፈት
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== SUCCESS VIEW ==================== -->
+    <section id="successSection" class="hidden bg-white p-6 rounded-3xl shadow-md border border-emerald-200 text-center space-y-5 fade-in">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-3xl font-bold shadow-inner">
+        ✓
+      </div>
+      <div>
+        <h2 class="text-xl font-extrabold text-slate-900">በተሳካ ሁኔታ ተዘምኗል!</h2>
+        <p id="successName" class="text-sm font-bold text-brand-700 mt-1"></p>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-sm font-semibold text-slate-800">
+        <span id="successLoc"></span>
+      </div>
+
+      <!-- Bot Deep Link Box (shown if not linked) -->
+      <div id="botLinkBox" class="hidden bg-gradient-to-br from-sky-50 to-blue-50 border border-sky-200 p-4 rounded-2xl space-y-3 text-left">
+        <div class="flex items-center gap-2 text-sky-900 font-bold text-sm">
+          <span>✈️</span>
+          <span>የመጨረሻ እርምጃ፡ ቦቱን ያገናኙ</span>
+        </div>
+        <p class="text-xs text-sky-900/80 leading-relaxed">
+          የቴሌግራም አካውንትዎ ከዳታቤዙ ጋር ገና አልተገናኘም። ከታች ያለውን ቁልፍ ነክተው <strong>Start</strong> ይበሉ፦
+        </p>
+        <a id="botDeepLink" href="#" target="_blank"
+          class="block w-full text-center bg-sky-600 hover:bg-sky-700 text-white py-3.5 px-4 rounded-xl font-bold text-sm shadow-md shadow-sky-600/20 transition">
+          ቦቱን አሁን ያገናኙ (@WKUGG_19_Bot)
+        </a>
+      </div>
+
+      <button onclick="resetAll()"
+        class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+        ← ሌላ ተማሪ ፈልግ እና አስተካክል
       </button>
     </section>
 
   </main>
 
+  <!-- ==================== SLIDE-UP UPDATE MODAL ==================== -->
+  <div id="updateModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 sm:p-6 max-h-[92vh] overflow-y-auto sheet-enter">
+
+      <!-- Drag Handle (Mobile feel) -->
+      <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-4 sm:hidden"></div>
+
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="inline-block text-[11px] font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full">የዶርም ማስተካከያ</span>
+          <h2 id="selName" class="text-lg font-extrabold text-slate-900 mt-1"></h2>
+          <p id="selMeta" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button onclick="closeModal()" type="button"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">
+          ✕
+        </button>
+      </div>
+
+      <form id="updateForm" class="space-y-4 mt-4">
+        <input type="hidden" id="updRowNum" />
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">አዲስ ብሎክ</label>
+            <input id="updBlock" type="text" required placeholder="ምሳሌ: B-230"
+              class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 outline-none text-sm font-semibold uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">
+              አዲስ ዶርም <span id="floorBadge" class="text-brand-600 font-bold"></span>
+            </label>
+            <input id="updDorm" type="text" required placeholder="ምሳሌ: 102"
+              class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 outline-none text-sm font-semibold" />
+          </div>
+        </div>
+
+        <!-- Broken Phone Fixer (only shown if current phone in sheet is invalid) -->
+        <div id="fixPhoneBox" class="hidden bg-amber-50 border border-amber-200 p-3.5 rounded-2xl">
+          <label class="block text-xs font-bold text-amber-900 mb-1.5">
+            ⚠️ ሺቱ ላይ ያለው ስልክዎ ጎደሎ ነው — ትክክለኛ ስልክ ያስገቡ (አማራጭ)
+          </label>
+          <input id="updNewPhone" type="tel" placeholder="09xxxxxxxx"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 text-sm bg-white outline-none focus:border-amber-500" />
+        </div>
+
+        <!-- Verification Input (supports 4 digits OR wkugg2019) -->
+        <div class="bg-slate-50 border border-slate-200/90 p-4 rounded-2xl">
+          <label for="updVerify" class="block text-xs font-bold text-slate-700 mb-2">
+            ማረጋገጫ (የስልክዎ የመጨረሻ 4 ቁጥር ወይም የአስተባባሪ PIN)
+          </label>
+          <div class="relative">
+            <input id="updVerify" type="password" maxlength="20" autocapitalize="off" autocomplete="off" required
+              placeholder="4 ቁጥር ወይም PIN"
+              class="w-full pl-4 pr-12 py-3 rounded-xl border border-slate-300 bg-white text-center tracking-widest text-base font-bold focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 outline-none" />
+            <button type="button" onclick="toggleVerifyVisibility()" id="togglePinBtn"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-sm px-1.5 py-1">
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <p id="updError" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl"></p>
+
+        <button type="submit" id="updBtn"
+          class="w-full bg-brand-700 hover:bg-brand-800 active:scale-[0.99] text-white py-3.5 rounded-xl font-bold text-sm shadow-md shadow-brand-700/20 transition">
+          አስተካክል እና አረጋግጥ
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script>
-    // ============== CONFIGURATION ==============
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwWAPEr3_v-nZiMIlQfmsq-Fxaunr1iT-dDdYANVFUcneXgYI6-b3nWM2mr_Rv_a4rQ/exec";
-    const BOT_USERNAME = "WKUGG_19_Bot";
-    // ===========================================
+    // ==================== CONFIGURATION ====================
+    const APP_CONFIG = {
+      // የአዲሱ Apps Script Deployment /exec URL እዚህ አስገባ
+      GAS_API_URL: "https://script.google.com/macros/s/AKfycbwWAPEr3_v-nZiMIlQfmsq-Fxaunr1iT-dDdYANVFUcneXgYI6-b3nWM2mr_Rv_a4rQ/exec",
+      BOT_USERNAME: "WKUGG_19_Bot",
+
+      // የምዝገባ Google Forms ሊንኮች (ሁለተኛው የተለየ ፎርም ከሆነ FORM_2_URL ቀይረው)
+      FORM_1_TITLE: "የአባላት ምዝገባ ፎርም (1)",
+      FORM_1_DESC: "አዲስ አባላት / መደበኛ ምዝገባ",
+      FORM_1_URL: "https://forms.gle/bzV9c1HkjzuWmM3q7",
+
+      FORM_2_TITLE: "የአባላት ምዝገባ ፎርም (2)",
+      FORM_2_DESC: "ተጨማሪ የምዝገባ ፎርም",
+      FORM_2_URL: "https://forms.gle/bzV9c1HkjzuWmM3q7"
+    };
+    // =======================================================
+
+    // Initialize registration form links
+    document.getElementById("regFormTitle1").textContent = APP_CONFIG.FORM_1_TITLE;
+    document.getElementById("regFormDesc1").textContent = APP_CONFIG.FORM_1_DESC;
+    document.getElementById("regFormLink1").href = APP_CONFIG.FORM_1_URL;
+    document.getElementById("regFormTitle2").textContent = APP_CONFIG.FORM_2_TITLE;
+    document.getElementById("regFormDesc2").textContent = APP_CONFIG.FORM_2_DESC;
+    document.getElementById("regFormLink2").href = APP_CONFIG.FORM_2_URL;
 
     let searchTimer = null;
+    let currentResults = [];
 
     function switchTab(tab) {
       document.getElementById("successSection").classList.add("hidden");
-      document.getElementById("updateSection").classList.add("hidden");
       const isSearch = tab === "search";
       document.getElementById("searchSection").classList.toggle("hidden", !isSearch);
       document.getElementById("registerSection").classList.toggle("hidden", isSearch);
+
       document.getElementById("tabSearch").className = isSearch
-        ? "py-2.5 text-sm font-semibold rounded-lg bg-white text-indigo-700 shadow-sm transition"
-        : "py-2.5 text-sm font-semibold rounded-lg text-slate-600 transition";
+        ? "py-3 px-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-brand-700 text-white shadow-sm transition-all"
+        : "py-3 px-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-50 transition-all";
+
       document.getElementById("tabRegister").className = !isSearch
-        ? "py-2.5 text-sm font-semibold rounded-lg bg-white text-indigo-700 shadow-sm transition"
-        : "py-2.5 text-sm font-semibold rounded-lg text-slate-600 transition";
+        ? "py-3 px-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-brand-700 text-white shadow-sm transition-all"
+        : "py-3 px-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-50 transition-all";
     }
 
-    // ፎቅን ከዶርም ቁጥር ቀጥታ ማሳየት
-    document.getElementById("updDorm").addEventListener("input", (e) => {
-      const n = parseInt(e.target.value.replace(/\D/g, ""), 10);
+    function clearSearch() {
+      const inp = document.getElementById("searchInput");
+      inp.value = "";
+      inp.focus();
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      document.getElementById("resultsList").innerHTML = "";
+      document.getElementById("resultCount").textContent = "";
+      document.getElementById("notFoundBox").classList.add("hidden");
+      document.getElementById("searchErrorBox").classList.add("hidden");
+      document.getElementById("initialTip").classList.remove("hidden");
+    }
+
+    function updateFloorBadge(val) {
+      const n = parseInt(String(val || "").replace(/\D/g, ""), 10);
       const badge = document.getElementById("floorBadge");
       if (isNaN(n)) badge.textContent = "";
-      else if (n >= 200) badge.textContent = "(2nd Floor)";
-      else if (n >= 100) badge.textContent = "(1st Floor)";
-      else badge.textContent = "(Ground)";
-    });
+      else if (n >= 200) badge.textContent = "• 2nd Floor";
+      else if (n >= 100) badge.textContent = "• 1st Floor";
+      else badge.textContent = "• Ground";
+    }
+
+    document.getElementById("updDorm").addEventListener("input", (e) => updateFloorBadge(e.target.value));
+
+    function toggleVerifyVisibility() {
+      const inp = document.getElementById("updVerify");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
 
     // Live Search
     document.getElementById("searchInput").addEventListener("input", (e) => {
       clearTimeout(searchTimer);
       const q = e.target.value.trim();
+      const clearBtn = document.getElementById("clearSearchBtn");
       const list = document.getElementById("resultsList");
+      const skeleton = document.getElementById("loadingSkeleton");
       const notFound = document.getElementById("notFoundBox");
+      const errBox = document.getElementById("searchErrorBox");
+      const tip = document.getElementById("initialTip");
+      const countEl = document.getElementById("resultCount");
+
+      clearBtn.classList.toggle("hidden", q.length === 0);
+      errBox.classList.add("hidden");
 
       if (q.length < 2) {
         list.innerHTML = "";
+        countEl.textContent = "";
+        skeleton.classList.add("hidden");
         notFound.classList.add("hidden");
+        tip.classList.remove("hidden");
         return;
       }
 
-      searchTimer = setTimeout(async () => {
-        list.innerHTML = `<p class="text-center text-sm text-slate-500 py-4">ከሺቱ በመፈለግ ላይ...</p>`;
-        try {
-          const res = await fetch(`${GAS_API_URL}?action=search&q=${encodeURIComponent(q)}`);
-          const data = await res.json();
+      tip.classList.add("hidden");
+      notFound.classList.add("hidden");
+      list.innerHTML = "";
+      skeleton.classList.remove("hidden");
 
-          if (!data.success) throw new Error(data.error);
-          if (!data.results.length) {
-            list.innerHTML = "";
+      searchTimer = setTimeout(async () => {
+        try {
+          const res = await fetch(`${APP_CONFIG.GAS_API_URL}?action=search&q=${encodeURIComponent(q)}`);
+          const data = await res.json();
+          skeleton.classList.add("hidden");
+
+          if (!data.success) throw new Error(data.error || "ከሺቱ መረጃ ማምጣት አልተቻለም።");
+
+          currentResults = data.results || [];
+          countEl.textContent = currentResults.length ? `${currentResults.length} ውጤት ተገኝቷል` : "";
+
+          if (!currentResults.length) {
             notFound.classList.remove("hidden");
             return;
           }
 
-          notFound.classList.add("hidden");
-          list.innerHTML = data.results.map(m => `
-            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between gap-3">
-              <div>
-                <h3 class="font-bold text-slate-900">${escapeHtml(m.fullName)}</h3>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  ስልክ: ${escapeHtml(m.maskedPhone)} • ዶርም: <strong>${escapeHtml(m.block || "-")} / ${escapeHtml(m.dorm || "-")}</strong>
-                </p>
-                ${m.spiritualFather ? `<p class="text-xs text-slate-500">⛪ ${escapeHtml(m.spiritualFather)} ${m.familyId ? `(${escapeHtml(m.familyId)})` : ""}</p>` : ""}
-                <div class="mt-1.5 flex flex-wrap gap-1.5">
-                  ${m.hasTelegram
-                    ? `<span class="text-[11px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-medium">✅ ቦት ተገናኝቷል</span>`
-                    : `<span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-medium">⚠️ ቦት አልጀመረም</span>`
-                  }
+          list.innerHTML = currentResults.map((m, idx) => {
+            const initial = (m.fullName || "?").trim().charAt(0).toUpperCase();
+            const isFemale = m.gender && (m.gender.includes("ሴት") || m.gender.toLowerCase().startsWith("f"));
+            const avatarBg = isFemale ? "bg-rose-50 text-rose-700 border-rose-100" : "bg-brand-50 text-brand-700 border-brand-100";
+
+            return `
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:border-brand-600/40 transition fade-in">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-xl border ${avatarBg} flex items-center justify-center font-extrabold text-base shrink-0">
+                      ${escapeHtml(initial)}
+                    </div>
+                    <div class="min-w-0">
+                      <h3 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(m.fullName)}</h3>
+                      <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(m.maskedPhone)}</p>
+                      <div class="mt-2 flex flex-wrap gap-1.5">
+                        <span class="inline-flex items-center text-[11px] font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-lg">
+                          🏢 ${escapeHtml(m.block || "-")} / ዶርም ${escapeHtml(m.dorm || "-")}
+                        </span>
+                        ${m.hasTelegram
+                          ? `<span class="text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-0.5 rounded-lg">✅ ቦት አለ</span>`
+                          : `<span class="text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/80 px-2 py-0.5 rounded-lg">⚠️ ቦት አልጀመረም</span>`
+                        }
+                      </div>
+                      ${m.spiritualFather ? `<p class="text-[11px] text-slate-400 mt-1.5">⛪ ${escapeHtml(m.spiritualFather)} ${m.familyId ? `• ${escapeHtml(m.familyId)}` : ""}</p>` : ""}
+                    </div>
+                  </div>
+                  <button onclick="openUpdate(${idx})"
+                    class="shrink-0 bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-xs transition">
+                    አስተካክል
+                  </button>
                 </div>
               </div>
-              <button onclick='openUpdate(${JSON.stringify(m)})'
-                class="shrink-0 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs px-3.5 py-2 rounded-lg border border-indigo-200">
-                አስተካክል
-              </button>
-            </div>
-          `).join("");
+            `;
+          }).join("");
         } catch (err) {
-          list.innerHTML = `<p class="text-center text-sm text-red-500">ስህተት፡ ${escapeHtml(err.message)}</p>`;
+          skeleton.classList.add("hidden");
+          errBox.textContent = "ስህተት፡ " + err.message;
+          errBox.classList.remove("hidden");
         }
-      }, 450);
+      }, 400);
     });
 
-    function openUpdate(m) {
-      document.getElementById("searchSection").classList.add("hidden");
-      document.getElementById("updateSection").classList.remove("hidden");
+    function openUpdate(idx) {
+      const m = currentResults[idx];
+      if (!m) return;
+
       document.getElementById("updRowNum").value = m.rowNum;
       document.getElementById("selName").textContent = m.fullName;
-      document.getElementById("selMeta").textContent = `ስልክ: ${m.maskedPhone} | ⛪ ${m.spiritualFather || "-"}`;
+      document.getElementById("selMeta").textContent = `${m.maskedPhone}${m.spiritualFather ? " • ⛪ " + m.spiritualFather : ""}`;
       document.getElementById("updBlock").value = m.block || "";
       document.getElementById("updDorm").value = m.dorm || "";
-      document.getElementById("updVerify").value = "";
+      updateFloorBadge(m.dorm);
+
+      const verifyInp = document.getElementById("updVerify");
+      verifyInp.value = "";
+      verifyInp.type = "password";
+
       document.getElementById("updNewPhone").value = "";
       document.getElementById("fixPhoneBox").classList.toggle("hidden", m.phoneValid);
       document.getElementById("updError").classList.add("hidden");
+      document.getElementById("updateModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
     }
 
-    function cancelUpdate() {
-      document.getElementById("updateSection").classList.add("hidden");
-      document.getElementById("searchSection").classList.remove("hidden");
+    function closeModal() {
+      document.getElementById("updateModal").classList.add("hidden");
+      document.body.style.overflow = "";
     }
 
-    // POST helper (text/plain -> no CORS preflight issues with Apps Script)
-    async function postApi(payload) {
-      const res = await fetch(GAS_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      return res.json();
-    }
+    // Close modal when clicking dark backdrop
+    document.getElementById("updateModal").addEventListener("click", (e) => {
+      if (e.target.id === "updateModal") closeModal();
+    });
 
     document.getElementById("updateForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -311,15 +521,22 @@
       errBox.classList.add("hidden");
 
       try {
-        const data = await postApi({
-          action: "update",
-          rowNum: document.getElementById("updRowNum").value,
-          block: document.getElementById("updBlock").value.trim(),
-          dorm: document.getElementById("updDorm").value.trim(),
-          verificationCode: document.getElementById("updVerify").value.trim(),
-          newPhone: document.getElementById("updNewPhone").value.trim()
+        const res = await fetch(APP_CONFIG.GAS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "update",
+            rowNum: document.getElementById("updRowNum").value,
+            block: document.getElementById("updBlock").value.trim(),
+            dorm: document.getElementById("updDorm").value.trim(),
+            verificationCode: document.getElementById("updVerify").value.trim(),
+            newPhone: document.getElementById("updNewPhone").value.trim()
+          })
         });
-        if (!data.success) throw new Error(data.error);
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || "ማስተካከል አልተቻለም።");
+
+        closeModal();
         showSuccess(data);
       } catch (err) {
         errBox.textContent = err.message;
@@ -330,59 +547,27 @@
       }
     });
 
-    document.getElementById("registerForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("regBtn");
-      const errBox = document.getElementById("regError");
-      btn.disabled = true;
-      btn.textContent = "በመመዝገብ ላይ...";
-      errBox.classList.add("hidden");
-
-      try {
-        const data = await postApi({
-          action: "register",
-          fullName: document.getElementById("regName").value.trim(),
-          gender: document.getElementById("regGender").value,
-          phone: document.getElementById("regPhone").value.trim(),
-          department: document.getElementById("regDept").value.trim(),
-          batch: document.getElementById("regBatch").value,
-          block: document.getElementById("regBlock").value.trim(),
-          dorm: document.getElementById("regDorm").value.trim()
-        });
-        if (!data.success) throw new Error(data.error);
-        document.getElementById("registerForm").reset();
-        showSuccess(data);
-      } catch (err) {
-        errBox.textContent = err.message;
-        errBox.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "መዝግብ";
-      }
-    });
-
     function showSuccess(data) {
-      document.getElementById("updateSection").classList.add("hidden");
-      document.getElementById("registerSection").classList.add("hidden");
       document.getElementById("searchSection").classList.add("hidden");
+      document.getElementById("registerSection").classList.add("hidden");
       document.getElementById("successSection").classList.remove("hidden");
 
-      document.getElementById("successMsg").textContent =
-        `${data.fullName} — ${data.newLocation} (${data.floor}) Master_Students ላይ ተዘምኗል።`;
+      document.getElementById("successName").textContent = data.fullName;
+      document.getElementById("successLoc").textContent = `🏢 ${data.newLocation} (${data.floor})`;
 
       const botBox = document.getElementById("botLinkBox");
       if (!data.hasTelegram && data.deepLinkToken) {
         document.getElementById("botDeepLink").href =
-          `https://t.me/${BOT_USERNAME}?start=${encodeURIComponent(data.deepLinkToken)}`;
+          `https://t.me/${APP_CONFIG.BOT_USERNAME}?start=${encodeURIComponent(data.deepLinkToken)}`;
         botBox.classList.remove("hidden");
       } else {
         botBox.classList.add("hidden");
       }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function resetAll() {
-      document.getElementById("searchInput").value = "";
-      document.getElementById("resultsList").innerHTML = "";
+      clearSearch();
       switchTab("search");
     }
 
